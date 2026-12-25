@@ -81,14 +81,14 @@ export interface Pipeline {
 }
 
 /**
- * The retrieval-augmented architecture shared by the two LLM projects on
- * the page. The gesture-recognition project is deliberately out of scope
- * here: it is a deep-learning system, not a retrieval one.
+ * The retrieval-augmented architecture shared by the two retrieval projects on
+ * the page. The gesture project and the client systems are deliberately out
+ * of scope here: this diagram only claims the stages those two document.
  */
 export const pipeline: Pipeline = {
   title: "Retrieval-augmented architecture",
   summary:
-    "The shape shared by the two LLM systems below — the AI Interview Agent and the AI Internal Knowledge Assistant. Every stage and tool shown here is one I have actually built and shipped.",
+    "The shape shared by the AI Interview Agent and the AI Internal Knowledge Assistant. Every stage and tool shown here is one I have actually built and shipped.",
   phases: [
     {
       id: "build",
@@ -150,7 +150,7 @@ export const pipeline: Pipeline = {
       id: "generation",
       label: "Generation",
       role: "The model answers from that context, orchestrated as modular tool calls rather than one monolithic prompt; INT8 quantization keeps inference viable on CPU.",
-      technologies: ["LLMs", "LangChain", "OpenAI", "Tool Calling", "Quantization"],
+      technologies: ["LLMs", "LangChain", "Gemini", "Groq", "Tool Calling", "Quantization"],
       phase: "request",
       projects: ["ai-internal-knowledge-assistant", "ai-interview-agent"],
     },

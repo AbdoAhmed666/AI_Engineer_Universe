@@ -2,7 +2,7 @@
  * Arabic support for the retriever.
  *
  * The corpus is English and will stay English — it is generated from the
- * same project definitions the diagram and the city are drawn from, and
+ * same project definitions the diagram and the harbour are drawn from, and
  * translating it would mean maintaining a second set of claims that could
  * drift from the first. That is exactly the failure this project is built
  * to avoid.
@@ -186,6 +186,28 @@ export const ARABIC_ALIASES: ReadonlyMap<string, readonly string[]> = new Map([
   ["منزل", ["home", "smart", "iot"]],
   ["بيت", ["home", "smart", "iot"]],
   ["ذكي", ["smart", "home", "iot"]],
+
+  // Client work.
+  ["عميل", ["client", "company"]],
+  ["عملا", ["client", "company"]],
+  ["عملاء", ["client", "company"]],
+  ["زبون", ["client", "customer"]],
+  ["شركه", ["company", "client"]],
+  ["شركات", ["company", "client"]],
+  ["سعوديه", ["saudi", "arabia"]],
+  ["تليجرام", ["telegram"]],
+  ["تلجرام", ["telegram"]],
+  ["بوت", ["telegram", "assistant"]],
+  ["مبيعات", ["sales"]],
+  ["يتوقع", ["forecast", "forecasts", "demand"]],
+  ["بيتوقع", ["forecast", "forecasts", "demand"]],
+  ["توقع", ["forecast", "forecasts", "demand"]],
+  ["تكلفه", ["cost", "cents"]],
+  ["بيتكلف", ["cost", "cents"]],
+  ["يتكلف", ["cost", "cents"]],
+  ["مخزون", ["stock"]],
+  ["اختبار", ["tests", "automated"]],
+  ["اختبارات", ["tests", "automated"]],
 
   // Work and process.
   ["فريق", ["team", "5-member", "led", "development"]],

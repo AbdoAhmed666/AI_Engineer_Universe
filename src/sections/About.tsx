@@ -4,10 +4,18 @@ import { Reveal } from "@/components/motion";
 import { motionSeconds } from "@/lib/animations";
 
 const highlights = [
-  { icon: Brain, title: "LLMs", desc: "GPT-4, Claude, Gemini, open-source models" },
-  { icon: Database, title: "RAG Systems", desc: "Vector search, chunking, reranking" },
-  { icon: Bot, title: "Agents", desc: "Tool use, planning, multi-step reasoning" },
-  { icon: Layers, title: "Full-Stack", desc: "FastAPI, Next.js, PostgreSQL, Docker" },
+  { icon: Bot, title: "LLMs and agents", desc: "Tool calling, evaluation, cost control" },
+  { icon: Database, title: "RAG systems", desc: "Embeddings, FAISS, BM25" },
+  { icon: Brain, title: "Machine learning", desc: "Forecasting, NLP, computer vision" },
+  { icon: Layers, title: "Full stack", desc: "FastAPI, Next.js, SQL, Docker" },
+];
+
+/** Listed the way each one is titled on the CV. */
+const credentials = [
+  { title: "AWS Certified AI Practitioner", from: "Amazon Web Services", year: "2026" },
+  { title: "B.Sc. Computing and Data Science", from: "Faculty of Computing and Data Science, Alexandria", year: "2025" },
+  { title: "HCIA-AI Certification Program", from: "NTI and Huawei", year: "2024" },
+  { title: "AI and ML Internship", from: "Sprints", year: "2023" },
 ];
 
 export default function About() {
@@ -15,24 +23,23 @@ export default function About() {
     <SectionContainer id="about">
       <SectionHeading
         section="about"
-        title="Building AI Systems That Work in the Real World"
+        title="I Build AI Where the Work Happens"
       />
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-24">
         <Reveal>
           <p className="mb-4 text-body text-muted-foreground">
-            I’m an AI Engineer specializing in end-to-end AI applications — from LLM pipelines
-            and RAG systems to deep learning models and scalable backends. My work spans
-            the full stack: Python, FastAPI, FAISS, LangChain, PostgreSQL, and Next.js.
+            I’m a Forward Deployed AI Engineer. I work inside a company, find where AI
+            can take real work off its people, build the system on their own data, and
+            roll it out in stages they can check.
           </p>
           <p className="mb-4 text-body text-muted-foreground">
-            I’ve built adaptive interview agents, internal knowledge assistants, and
-            gesture-recognition systems deployed in production. I care about systems that
-            actually work: grounded retrieval, measurable evaluation, and deployment-ready
-            architecture — not just demos.
+            That means the parts around the model matter as much as the model: grounded
+            answers, tests that run on every change, a ceiling on cost, and a person who
+            approves before anything goes out.
           </p>
-          <p className="mt-6 border-t border-line pt-4 text-small text-faint">
-            B.S. Computing and Data Science — Alexandria, 2025 · HCIA-AI Certified (Huawei/NTI)
+          <p className="mb-4 text-body text-muted-foreground">
+            I also teach. I’ve trained 240+ students and professionals in applied AI.
           </p>
         </Reveal>
 
@@ -52,6 +59,26 @@ export default function About() {
           ))}
         </Reveal>
       </div>
+
+      <Reveal className="mt-16">
+        <h3 className="text-lead text-foreground">Certifications and education</h3>
+        <ul className="mt-6 grid gap-x-12 sm:grid-cols-2">
+          {credentials.map((item) => (
+            <li
+              key={item.title}
+              className="flex items-baseline justify-between gap-6 border-t border-line py-4"
+            >
+              <span>
+                <span className="block text-body text-foreground">{item.title}</span>
+                <span className="block text-small text-muted-foreground">{item.from}</span>
+              </span>
+              <span className="font-mono text-small text-muted-foreground tabular-nums">
+                {item.year}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </SectionContainer>
   );
 }

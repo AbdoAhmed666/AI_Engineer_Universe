@@ -3,28 +3,28 @@ import { Reveal } from "@/components/motion";
 
 const skillGroups = [
   {
-    category: "AI / Machine Learning",
-    skills: ["Machine Learning", "Deep Learning", "PyTorch", "TensorFlow", "Keras", "Scikit-learn", "Computer Vision", "NLP", "BiLSTM"],
+    category: "LLM / Generative AI",
+    skills: ["LLMs", "AI Agents", "RAG", "Embeddings", "FAISS", "BM25", "LangChain", "Tool Calling", "LLM Evaluation", "Quantization"],
   },
   {
-    category: "LLM / Generative AI",
-    skills: ["LLMs", "Generative AI", "RAG", "Embeddings", "FAISS", "LangChain", "Prompt Engineering", "Quantization"],
+    category: "Machine Learning",
+    skills: ["PyTorch", "TensorFlow", "Keras", "Scikit-learn", "NLP", "Computer Vision", "Forecasting", "BiLSTM"],
   },
   {
     category: "Backend / Systems",
-    skills: ["Python", "FastAPI", "REST APIs", "SQLAlchemy", "Alembic", "Pydantic", "JWT Auth", "SQL"],
+    skills: ["Python", "FastAPI", "Flask", "REST APIs", "SQLAlchemy", "Pydantic", "JWT Auth"],
+  },
+  {
+    category: "Databases",
+    skills: ["PostgreSQL", "SQL Server", "SQLite"],
   },
   {
     category: "Frontend",
     skills: ["Next.js", "React", "TypeScript"],
   },
   {
-    category: "Databases",
-    skills: ["PostgreSQL", "SQLite", "FAISS"],
-  },
-  {
     category: "Deployment / Tools",
-    skills: ["Docker", "Azure", "Railway", "Git", "GitHub", "Vercel"],
+    skills: ["Docker", "AWS", "Azure", "Railway", "GitHub Actions", "Git"],
   },
 ];
 

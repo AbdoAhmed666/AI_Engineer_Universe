@@ -9,9 +9,10 @@ import type { SiteConfig } from "./types";
 
 export const siteConfig: SiteConfig = {
   name: "Abdelrhman Ahmed",
-  title: "Abdelrhman Ahmed — AI Engineer",
+  role: "Forward Deployed AI Engineer",
+  title: "Abdelrhman Ahmed — Forward Deployed AI Engineer",
   description:
-    "AI Engineer building production-grade systems with LLMs, RAG, agents, and machine learning.",
+    "Forward Deployed AI Engineer. I build LLM, RAG and machine learning systems inside companies and stay until people use them. Based in Alexandria, Egypt.",
   /*
    * Where this build of the site will live. Metadata needs an absolute
    * origin to resolve the share card against, and the same source is
@@ -25,6 +26,11 @@ export const siteConfig: SiteConfig = {
     name: "Abdelrhman Ahmed",
     email: "abdoibrahim122000@gmail.com",
   },
+  /*
+   * The CV button, as a path into `public/`. `null` hides it everywhere.
+   * To update the CV, replace the file and keep its name.
+   */
+  cv: "/Abdelrhman_Ahmed_AI_Engineer_CV.pdf",
   social: {
     github: "https://github.com/AbdoAhmed666",
     linkedin: "https://www.linkedin.com/in/abdelrhman-ahmed-92a432260",

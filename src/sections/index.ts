@@ -11,6 +11,7 @@
 export { Hero } from "./Hero";
 export type { HeroProps } from "./Hero";
 
+export { default as System } from "./System";
 export { default as Ask } from "./Ask";
 export { default as About } from "./About";
 export { default as Skills } from "./Skills";

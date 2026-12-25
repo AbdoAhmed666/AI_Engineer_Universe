@@ -45,10 +45,10 @@ export interface HeaderProps {
  * Default navigation links used when no `links` prop is supplied.
  */
 const defaultLinks: NavLink[] = [
-  { label: "About", href: "#about" },
-  { label: "Stack", href: "#skills" },
-  { label: "Projects", href: "#projects" },
+  { label: "Work", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "System", href: "#system" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -103,7 +103,7 @@ export function Header({
           aria-label={`${siteConfig.name}, back to top`}
         >
           {siteConfig.name}
-          <span className="text-faint"> / AI Engineer</span>
+          <span className="hidden text-faint sm:inline"> / {siteConfig.role}</span>
         </a>
 
         <nav aria-label="Primary" className="hidden md:block">

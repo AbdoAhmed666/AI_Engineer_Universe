@@ -4,8 +4,8 @@
  * The ask box.
  *
  * The one place on this site a visitor can run something rather than read
- * it. A question is matched against a corpus built out of the same three
- * project definitions the diagram and the city are drawn from, and what
+ * it. A question is matched against a corpus built out of the same project
+ * definitions the cards and the 3D harbour are drawn from, and what
  * comes back is the claims themselves — the site's own sentences, each
  * linked to where it is made.
  *
@@ -46,11 +46,12 @@ const RESULTS = 5;
  * question the site cannot answer, so a visitor can watch it say so.
  */
 const SUGGESTIONS = [
-  "How does the interview agent decide what to ask next?",
+  "What has he built for paying clients?",
+  "How does the sales assistant avoid making up numbers?",
   "What does he use for retrieval, and why?",
   "How is the gesture system actually deployed?",
   "Does he know Kubernetes?",
-  "إيه مشروع التخرج بتاعه؟",
+  "اشتغل مع عملا قبل كده؟",
 ] as const;
 
 /** What a search produced, including the two ways of finding nothing. */

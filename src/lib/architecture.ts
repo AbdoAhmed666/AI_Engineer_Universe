@@ -2,13 +2,12 @@
  * Project architecture.
  *
  * What each project is actually made of, layer by layer. This is the data the
- * 3D city is generated from: a building's height is the number of layers the
- * project documents, and a floor's width is the number of modules in it.
- * Nothing about a building is drawn by hand, and no project is scored against
- * another — the geometry *is* the architecture.
+ * 3D harbour is generated from: a building has one storey per layer the
+ * project documents, and a storey has one lit bay per module in it. No
+ * project is scored against another — the geometry *is* the architecture.
  *
  * Content rule, enforceable by reading this file: every module carries the
- * `source` line it came from in `src/sections/Projects.tsx`. If a layer
+ * `source` line it came from in `src/lib/projects.ts`. If a layer
  * cannot be traced to something the project already claims, it does not
  * exist here — and when the claims grow, the building grows with them.
  *
@@ -40,13 +39,17 @@ export type BuildingForm =
   /** Fewer, wider layers with the mass in processing: a facility. */
   | "facility"
   /** Low and horizontal, with outboard connections: a control structure. */
-  | "control";
+  | "control"
+  /** Client landmark, stepping in as it rises, with a lantern on top. */
+  | "lighthouse"
+  /** Client landmark, broad and low, carrying a signal mast. */
+  | "station";
 
 /** One discrete part of a layer. */
 export interface ArchitectureModule {
   /** Short display label. */
   readonly label: string;
-  /** The capability line in `Projects.tsx` this came from. */
+  /** The capability line in `projects.ts` this came from. */
   readonly source: string;
 }
 
@@ -56,7 +59,7 @@ export interface ArchitectureLayer {
   /** Short display label, e.g. `"Service"`. */
   readonly label: string;
   readonly kind: LayerKind;
-  /** The parts of this layer. Floor width is derived from how many there are. */
+  /** The parts of this layer. One lit bay each. */
   readonly modules: readonly ArchitectureModule[];
   /** Pipeline stages this layer implements, if any. */
   readonly stages: readonly PipelineStage["id"][];
@@ -71,7 +74,13 @@ export interface ProjectArchitecture {
 }
 
 /**
- * The three featured projects, derived only from what they already document.
+ * The featured projects, derived only from what they already document.
+ *
+ * Two of them are systems a business pays for, and those two get the forms a
+ * harbour is known by. The sales assistant is the lighthouse: it is the
+ * largest deployment, and its job is to show people where to go. The shop
+ * assistant is the station with the mast, because what it does all day is
+ * send messages.
  *
  * Forms are not chosen for variety, and two of them have changed as the
  * projects were read more carefully rather than to make the skyline more
@@ -86,10 +95,190 @@ export interface ProjectArchitecture {
  * described it as a model with sensors attached. Its repositories document
  * five stacked layers — an ESP32 bridge, a cleaned 300k-sample dataset, two
  * model families, a WebSocket service with a realtime database, and a React
- * client — which is a full stack and therefore a tower. It is the tallest
- * building in the city because it is the project with the most layers.
+ * client — which is a full stack and therefore a tower.
  */
 export const architectures: Record<ProjectId, ProjectArchitecture> = {
+  "ai-sales-assistant": {
+    id: "ai-sales-assistant",
+    form: "lighthouse",
+    layers: [
+      {
+        id: "knowledge",
+        label: "Knowledge",
+        kind: "data",
+        stages: [],
+        modules: [
+          {
+            label: "Company files",
+            source:
+              "Drafts customer replies from the client's own files and a ~1,000-page catalog",
+          },
+          {
+            label: "~1,000-page catalog",
+            source:
+              "Drafts customer replies from the client's own files and a ~1,000-page catalog",
+          },
+        ],
+      },
+      {
+        id: "ai",
+        label: "Drafting",
+        kind: "ai",
+        stages: [],
+        modules: [
+          {
+            label: "Reply drafting",
+            source:
+              "Drafts customer replies from the client's own files and a ~1,000-page catalog",
+          },
+          {
+            label: "Source check",
+            source: "Flags every unsourced figure for human review",
+          },
+          {
+            label: "Cost cap",
+            source: "Capped cost at 10-13 US cents per drafted reply",
+          },
+        ],
+      },
+      {
+        id: "evaluation",
+        label: "Evaluation",
+        kind: "service",
+        stages: [],
+        modules: [
+          {
+            label: "~1,400 automated tests",
+            source: "~1,400 automated tests and a 30-question evaluation set",
+          },
+          {
+            label: "30-question set",
+            source: "~1,400 automated tests and a 30-question evaluation set",
+          },
+        ],
+      },
+      {
+        id: "releases",
+        label: "Releases",
+        kind: "deployment",
+        stages: [],
+        modules: [
+          {
+            label: "6 releases",
+            source: "6 releases shipped, with daily backups",
+          },
+          {
+            label: "Daily backups",
+            source: "6 releases shipped, with daily backups",
+          },
+          {
+            label: "3-stage rollout",
+            source:
+              "Phase 1 rolled out in 3 stages: locked, a 1-week trial beside the sales team, then go-live on written approval",
+          },
+        ],
+      },
+      {
+        id: "review",
+        label: "Human review",
+        kind: "interface",
+        stages: [],
+        modules: [
+          {
+            label: "Drafts first",
+            source: "Every reply starts as a draft: a person reads it, then decides",
+          },
+          {
+            label: "Written approval",
+            source:
+              "Phase 1 rolled out in 3 stages: locked, a 1-week trial beside the sales team, then go-live on written approval",
+          },
+        ],
+      },
+    ],
+  },
+
+  "shop-assistant": {
+    id: "shop-assistant",
+    form: "station",
+    layers: [
+      {
+        id: "data",
+        label: "Shop data",
+        kind: "data",
+        stages: [],
+        modules: [
+          {
+            label: "SQL Server 2008",
+            source:
+              "Syncs a legacy SQL Server 2008 database every 30 minutes, read-only, at 0 EGP per month hosting",
+          },
+          {
+            label: "30-minute sync",
+            source:
+              "Syncs a legacy SQL Server 2008 database every 30 minutes, read-only, at 0 EGP per month hosting",
+          },
+        ],
+      },
+      {
+        id: "ai",
+        label: "Forecasting",
+        kind: "ai",
+        stages: [],
+        modules: [
+          {
+            label: "Demand model",
+            source:
+              "Demand forecasts benchmarked on 68 weeks of sales across ~1,100 items, re-run daily so the most accurate method is the one in use",
+          },
+          {
+            label: "Daily benchmark",
+            source:
+              "Demand forecasts benchmarked on 68 weeks of sales across ~1,100 items, re-run daily so the most accurate method is the one in use",
+          },
+        ],
+      },
+      {
+        id: "service",
+        label: "Decisions",
+        kind: "service",
+        stages: [],
+        modules: [
+          {
+            label: "Stock and price alerts",
+            source: "Alerts for 4 stock and pricing problems, sent without being asked",
+          },
+          {
+            label: "Trader ratings",
+            source:
+              "Rates each trader by explainable rules, with the numbers behind the verdict",
+          },
+          {
+            label: "Arabic fuzzy search",
+            source: "Arabic fuzzy search that forgives misspellings and partial names",
+          },
+        ],
+      },
+      {
+        id: "interface",
+        label: "Telegram",
+        kind: "interface",
+        stages: [],
+        modules: [
+          {
+            label: "Questions in Arabic",
+            source:
+              "Answers questions on stock, prices and traders in plain Egyptian Arabic, on Telegram",
+          },
+          {
+            label: "Reports on their own",
+            source: "Alerts for 4 stock and pricing problems, sent without being asked",
+          },
+        ],
+      },
+    ],
+  },
+
   "ai-interview-agent": {
     id: "ai-interview-agent",
     form: "tower",
@@ -375,17 +564,21 @@ export const architectures: Record<ProjectId, ProjectArchitecture> = {
 };
 
 /**
- * Deployment targets for a project, drawn as the plinth its building stands
- * on. A project with none would stand on bare ground.
+ * Deployment targets for a project, named in its panel. A project whose
+ * hosting is not documented on the page says nothing rather than guessing.
  */
 export const deployments: Record<ProjectId, readonly string[]> = {
+  "ai-sales-assistant": [],
+  "shop-assistant": ["PythonAnywhere"],
   "ai-interview-agent": ["Docker"],
   "ai-internal-knowledge-assistant": ["Docker"],
   "gesture-smart-home": ["Docker", "Railway", "Azure"],
 };
 
-/** Every project id, in the order the city places them. */
+/** Every project id, in the order the harbour tour visits them. */
 export const cityOrder: readonly ProjectId[] = [
+  "ai-sales-assistant",
+  "shop-assistant",
   "ai-interview-agent",
   "ai-internal-knowledge-assistant",
   "gesture-smart-home",

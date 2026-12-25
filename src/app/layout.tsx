@@ -24,10 +24,10 @@ export const metadata: Metadata = {
    * silently shows nothing.
    */
   metadataBase: new URL(siteConfig.url),
-  title: 'Abdelrhman Ahmed — AI Engineer',
-  description:
-    'AI Engineer specializing in LLMs, RAG systems, agents, and production ML. Based in Alexandria, Egypt.',
+  title: siteConfig.title,
+  description: siteConfig.description,
   keywords: [
+    'Forward Deployed Engineer',
     'AI Engineer',
     'LLM Engineer',
     'Machine Learning',
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
     'Python',
   ],
   openGraph: {
-    title: 'Abdelrhman Ahmed — AI Engineer',
-    description: 'Building production-grade AI systems with LLMs, RAG, and ML.',
+    title: siteConfig.title,
+    description: siteConfig.description,
     type: 'website',
   },
 };

@@ -23,7 +23,7 @@ import { pipeline } from "@/lib/pipeline";
 import { siteConfig } from "@/lib/constants";
 
 export const alt =
-  "Abdelrhman Ahmed — AI Engineer. The retrieval-augmented architecture behind the work: knowledge, embeddings, index, retrieval, context, generation, evaluation, service, application.";
+  "Abdelrhman Ahmed — Forward Deployed AI Engineer. The retrieval-augmented architecture behind the work: knowledge, embeddings, index, retrieval, context, generation, evaluation, service, application.";
 
 /*
  * Stated rather than inferred. These are Route Handlers, and a static export
@@ -75,7 +75,7 @@ export default function Image() {
               textTransform: "uppercase",
             }}
           >
-            {`AI Engineer · ${"Alexandria, Egypt"}`}
+            {`${siteConfig.role} · Alexandria, Egypt`}
           </div>
           <div
             style={{
@@ -97,8 +97,8 @@ export default function Image() {
               maxWidth: 900,
             }}
           >
-            I build production LLM systems end to end — grounded retrieval,
-            structured evaluation, and the services underneath.
+            I build AI systems inside companies: grounded in their own data,
+            tested, and rolled out with the people who use them.
           </div>
         </div>
 

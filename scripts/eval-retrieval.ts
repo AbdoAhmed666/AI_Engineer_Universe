@@ -55,7 +55,18 @@ const ENGLISH: readonly Case[] = [
   { q: "has he led a team?", expect: "5-member" },
   { q: "what hardware has he worked with?", expect: "ESP32" },
 
-  // Pipeline questions — the thing the homepage draws.
+  // Client work: the first thing a visitor asks about.
+  { q: "what has he built for paying clients?", expect: "client" },
+  { q: "does he have clients in Saudi Arabia?", expect: "Saudi Arabia" },
+  { q: "how does the sales assistant avoid making up numbers?", expect: "unsourced" },
+  { q: "who approves the replies before they go out?", expect: "person" },
+  { q: "what does each reply cost?", expect: "cents" },
+  { q: "has he built a Telegram bot?", expect: "Telegram" },
+  { q: "sales forecasting", expect: "forecast" },
+  { q: "SQL Server experience", expect: "SQL Server" },
+  { q: "how does he test his systems?", expect: "tests" },
+
+  // Pipeline questions — the thing the system section draws.
   { q: "what happens at the retrieval stage?", expect: "Retrieval" },
   { q: "how is the index built?", expect: "Index" },
   { q: "what does the context stage do?", expect: "Context" },
@@ -86,6 +97,13 @@ const ARABIC: readonly Case[] = [
   { q: "إيه طبقات مشروع الإيماءات؟", expect: "Gesture" },
   { q: "المشروع منشور فين؟", expect: "deployed" },
   { q: "إيه مراحل الاسترجاع؟", expect: "Retrieval" },
+
+  // Client work.
+  { q: "اشتغل مع عملا قبل كده؟", expect: "client" },
+  { q: "عمل بوت تليجرام؟", expect: "Telegram" },
+  { q: "بيتوقع المبيعات إزاي؟", expect: "forecast" },
+  { q: "عنده عملا في السعودية؟", expect: "Saudi Arabia" },
+  { q: "الرد بيتكلف كام؟", expect: "cents" },
 
   // Mixed — the realistic case, and it needs no table at all.
   { q: "هو يعرف Docker؟", expect: "Docker" },

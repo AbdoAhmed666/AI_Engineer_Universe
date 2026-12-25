@@ -1,11 +1,12 @@
 /**
  * World overlay.
  *
- * The full-screen shell the project city lives in. It owns everything about
- * being a temporary destination — opening, closing, Escape, locking the page
- * behind it, returning focus — and nothing about what is drawn inside.
+ * The full-screen shell the project harbour lives in. It owns everything
+ * about being a temporary destination — opening, closing, Escape, locking
+ * the page behind it, returning focus — and nothing about what is drawn
+ * inside.
  *
- * The city is an enhancement, never the only way to see the work: the project
+ * The harbour is an enhancement, never the only way to see the work: the
  * cards in the Projects section carry the same content, and the trigger is
  * simply not rendered on a device that cannot run the scene. Nothing in the
  * page depends on this having opened.
@@ -25,6 +26,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { ArrowUpRight, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import {
   useCallback,
@@ -34,9 +36,12 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { cn } from "@/lib/utils";
+import type { ProjectId } from "@/lib/projects";
+import { cn, publicFile } from "@/lib/utils";
 
-const CityScene = dynamic(() => import("./scene/CityScene"), { ssr: false });
+const HarbourScene = dynamic(() => import("./scene/HarbourScene"), {
+  ssr: false,
+});
 
 /**
  * Capability is a property of the device, not of React state: it is read
@@ -62,16 +67,12 @@ export interface WorldOverlayProps {
   className?: string;
 }
 
-/** Minimum viewport width before the world is offered at all. */
-const MIN_WIDTH = 900;
-
 /** Minimum logical cores before the scene is considered affordable. */
 const MIN_CORES = 4;
 
 /** Whether this device should be offered the world. */
 function isCapable(): boolean {
   if (typeof window === "undefined") return false;
-  if (window.innerWidth < MIN_WIDTH) return false;
 
   const cores = navigator.hardwareConcurrency;
   if (typeof cores === "number" && cores < MIN_CORES) return false;
@@ -91,13 +92,13 @@ function isCapable(): boolean {
 }
 
 /**
- * A button that opens the project city full screen.
+ * A button that opens the project harbour full screen.
  *
  * @param props - Trigger label and optional class name.
  * @returns The trigger, and the overlay while it is open.
  */
 export function WorldOverlay({
-  label = "Enter the world",
+  label = "See my work in 3D",
   className,
 }: WorldOverlayProps): React.ReactElement | null {
   const offered = useSyncExternalStore(
@@ -110,6 +111,8 @@ export function WorldOverlay({
   );
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const [lost, setLost] = useState(false);
+  const [visiting, setVisiting] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -118,8 +121,25 @@ export function WorldOverlay({
   const close = useCallback(() => {
     setOpen(false);
     setReady(false);
-    triggerRef.current?.focus();
+    setLost(false);
+    setVisiting(false);
   }, []);
+
+  /**
+   * Where to go once the dialog is gone, if not back to the trigger. Until
+   * the page underneath is live again it can neither scroll nor take focus,
+   * so leaving only notes the destination and the cleanup below goes there.
+   */
+  const destination = useRef<ProjectId | null>(null);
+
+  /** Leaves for a project's full entry on the page underneath. */
+  const leaveTo = useCallback(
+    (id: ProjectId) => {
+      destination.current = id;
+      close();
+    },
+    [close]
+  );
 
   /**
    * While the world is open: Escape closes it, the page behind cannot
@@ -137,6 +157,7 @@ export function WorldOverlay({
     if (!open) return;
 
     const dialog = dialogRef.current;
+    const trigger = triggerRef.current;
 
     /** Everything focusable inside the dialog, in tab order. */
     const focusable = () =>
@@ -192,6 +213,18 @@ export function WorldOverlay({
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previous;
       for (const element of silenced) element.removeAttribute("inert");
+
+      const target = destination.current
+        ? document.getElementById(destination.current)
+        : null;
+      destination.current = null;
+      if (target) {
+        window.history.replaceState(null, "", `#${target.id}`);
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+        target.focus({ preventScroll: true });
+      } else {
+        trigger?.focus({ preventScroll: true });
+      }
     };
   }, [open, close]);
 
@@ -204,25 +237,32 @@ export function WorldOverlay({
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "group relative flex w-full items-center justify-between gap-6 overflow-hidden",
-          "rounded-lg border border-accent/40 bg-accent-soft px-6 py-5 text-left",
-          "transition-colors duration-200 hover:border-accent sm:w-auto",
+          "group relative block w-full overflow-hidden rounded-xl border border-line-strong text-left",
+          "transition-colors duration-200 hover:border-accent",
           className
         )}
       >
-        <span>
-          <span className="eyebrow block text-accent">3D · Interactive</span>
-          <span className="mt-1 block text-h3 text-foreground">{label}</span>
-          <span className="mt-1 block text-small text-muted-foreground">
-            Walk the project city — every building generated from its
-            architecture
+        {/* A still of the scene itself, so the button shows what it opens. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={publicFile("/harbour.webp")}
+          alt=""
+          width={1280}
+          height={560}
+          className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] sm:aspect-[16/7]"
+        />
+        <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 bg-gradient-to-t from-background via-background/70 to-transparent px-5 pt-16 pb-4 sm:px-6 sm:pb-5">
+          <span>
+            <span className="block text-h3 text-foreground">{label}</span>
+            <span className="mt-1 block text-small text-foreground/75">
+              Alexandria’s harbor after dark, one building per project
+            </span>
           </span>
-        </span>
-        <span
-          aria-hidden="true"
-          className="shrink-0 font-mono text-h3 text-accent transition-transform duration-200 group-hover:translate-x-1"
-        >
-          ⤢
+          <ArrowUpRight
+            size={22}
+            aria-hidden="true"
+            className="mb-1 shrink-0 text-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
         </span>
       </button>
 
@@ -235,38 +275,68 @@ export function WorldOverlay({
             aria-labelledby={titleId}
             className="fixed inset-0 z-[1200] bg-background"
           >
-            <CityScene onReady={() => setReady(true)} />
+            {!lost && (
+              <HarbourScene
+                onReady={() => setReady(true)}
+                onLost={() => setLost(true)}
+                onLeaveTo={leaveTo}
+                onVisiting={setVisiting}
+              />
+            )}
 
-            <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-6 sm:p-8">
-              <div className="flex items-start justify-between gap-6">
-                <div>
-                  <h2 id={titleId} className="eyebrow">
-                    Project city
-                  </h2>
-                  <p className="mt-1 max-w-[46ch] text-small text-muted-foreground">
-                    Every building is generated from what its project documents
-                    — floors are architectural layers, and a floor is as wide as
-                    the number of parts in it.
-                  </p>
-                </div>
+            <div
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute inset-0 bg-background transition-opacity duration-1000",
+                ready || lost ? "opacity-0" : "opacity-100"
+              )}
+            />
 
-                <button
-                  ref={closeRef}
-                  type="button"
-                  onClick={close}
-                  className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-md border border-line-strong px-4 font-mono text-small text-muted-foreground transition-colors hover:border-accent hover:text-accent"
-                >
-                  Close
-                  <span aria-hidden="true">✕</span>
-                </button>
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-6 p-5 sm:p-8">
+              {/* Steps aside while a building is being visited. */}
+              <div
+                className={cn(
+                  "transition-opacity duration-300 [text-shadow:0_1px_14px_var(--background)]",
+                  visiting && "opacity-0"
+                )}
+              >
+                <h2 id={titleId} className="text-h3 text-foreground">
+                  Project harbor
+                </h2>
+                <p className="mt-1 max-w-[44ch] text-small text-foreground/80 max-sm:hidden">
+                  Each floor is a layer of the system, each lit window bay a
+                  part of it. Gold lights are client work. Drag to look around, press a
+                  building to visit it.
+                </p>
+                <p className="mt-1 text-small text-foreground/70 sm:hidden">
+                  Tap a building to visit it
+                </p>
               </div>
 
-              <p className="eyebrow">
-                {ready
-                  ? "Drag to orbit · Scroll to zoom · Esc to exit"
-                  : "Loading…"}
-              </p>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={close}
+                className="pointer-events-auto inline-flex h-10 shrink-0 items-center gap-2 rounded-md border border-line-strong bg-background/60 px-4 text-small text-foreground backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
+              >
+                Close
+                <X size={15} aria-hidden="true" />
+              </button>
             </div>
+
+            <p
+              role="status"
+              className={cn(
+                "pointer-events-none absolute inset-x-0 top-1/2 px-8 text-center text-body text-muted-foreground",
+                ready && !lost && "sr-only"
+              )}
+            >
+              {lost
+                ? "The 3D view stopped on this device. Everything in it is also on the page: close this and scroll down."
+                : ready
+                  ? "The harbor is open"
+                  : "Opening the harbor"}
+            </p>
           </div>,
           document.body
         )}

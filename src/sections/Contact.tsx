@@ -1,8 +1,10 @@
 import { SectionContainer, SectionHeading } from "@/components/common";
 import { Reveal } from "@/components/motion";
+import { Button } from "@/components/ui";
 import { siteConfig } from "@/lib/constants";
+import { publicFile } from "@/lib/utils";
 
-const { social } = siteConfig;
+const { social, cv } = siteConfig;
 
 const contacts = [
   { label: "Email", href: `mailto:${social.email}`, display: social.email, external: false },
@@ -16,7 +18,7 @@ export default function Contact() {
       <SectionHeading
         section="contact"
         title="Let’s Work Together"
-        intro="Open to AI engineering roles, freelance projects, and collaborations. If you’re building something with LLMs, RAG, or ML — I’d like to hear about it."
+        intro="Open to forward deployed and AI engineering roles, and to companies that want AI working inside their own team. Tell me what takes your people the most time."
       />
 
       <Reveal>
@@ -42,6 +44,13 @@ export default function Contact() {
             </li>
           ))}
         </ul>
+        {cv && (
+          <div className="mt-10">
+            <Button href={publicFile(cv)} variant="outline" size="lg" download>
+              Download CV
+            </Button>
+          </div>
+        )}
       </Reveal>
     </SectionContainer>
   );

@@ -1,22 +1,14 @@
 /**
  * Hero section.
  *
- * The opening statement: identity metadata in the narrow left column, the
- * positioning headline, lead and actions in the wide right column, and
- * below a hairline, a full-width schematic of the system architecture the
- * rest of the page documents.
+ * The opening statement: identity in the narrow left column; the headline,
+ * the lead, the actions, three numbers and the way into the 3D harbour in
+ * the wide right one. The work itself starts directly underneath.
  *
  * Still a server component. Its entrance is CSS — each block carries a
  * `motion-lift` class and its place in the schedule, so the heading, lead
  * and actions are readable and clickable from the first paint and move by
- * transform only. The single client boundary is `BootInView`, which holds
- * the schematic's BOOT until the band is on screen.
- *
- * The schematic band carries both renderings of the same pipeline data:
- * the SVG schematic always, and the 3D Signal Path drawn over it wherever
- * the device can actually run it. `SystemVisualization` owns that decision
- * and the schematic never leaves the DOM, so the band degrades to exactly
- * what it is today whenever the scene cannot or should not run.
+ * transform only.
  *
  * @example
  * import { Hero } from "@/sections";
@@ -28,15 +20,11 @@
 
 import Image from "next/image";
 import { SectionContainer } from "@/components/common";
-import { BootInView } from "@/components/motion";
-import {
-  SystemSchematic,
-  SystemVisualization,
-  WorldOverlay,
-} from "@/components/system";
+import { WorldOverlay } from "@/components/system";
 import { Button } from "@/components/ui";
 import { siteConfig } from "@/lib/constants";
-import { bootSequence, heroDelay, motionVars } from "@/lib/animations";
+import { publicFile } from "@/lib/utils";
+import { heroDelay, motionVars } from "@/lib/animations";
 
 /**
  * Props for the {@link Hero} section.
@@ -45,6 +33,13 @@ export interface HeroProps {
   /** Optional id for the section anchor. Defaults to `"home"`. */
   id?: string;
 }
+
+/** The three facts a visitor should leave with. Each one is on the CV. */
+const proof = [
+  { value: "2", label: "paying clients" },
+  { value: "1,500+", label: "automated tests behind them" },
+  { value: "240+", label: "people trained in applied AI" },
+] as const;
 
 /**
  * Social link descriptor derived from `siteConfig.social`.
@@ -117,7 +112,7 @@ export function Hero({ id = "home" }: HeroProps): React.ReactElement {
                 unoptimized image, and this build is served from a sub-path
                 as well as from a domain root.
               */
-              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/me.jpg`}
+              src={publicFile("/me.jpg")}
               alt={siteConfig.author.name}
               fill
               sizes="272px"
@@ -130,8 +125,8 @@ export function Hero({ id = "home" }: HeroProps): React.ReactElement {
           </p>
           <p className="eyebrow mt-1">Alexandria, Egypt</p>
           <p className="mt-5 max-w-[34ch] text-small text-muted-foreground">
-            Open to AI engineering roles, freelance projects, and
-            collaborations.
+            Open to forward deployed and AI engineering roles, and to
+            freelance client work.
           </p>
         </div>
 
@@ -141,41 +136,66 @@ export function Hero({ id = "home" }: HeroProps): React.ReactElement {
             className="motion-lift text-display text-balance text-foreground"
             style={entrance(1)}
           >
-            AI Engineer <span className="text-faint">&amp;</span> System Builder
+            Forward Deployed AI&nbsp;Engineer
           </h1>
 
           <p
             className="motion-lift mt-7 max-w-[58ch] text-lead text-muted-foreground"
             style={entrance(2)}
           >
-            I build production LLM systems end to end — grounded retrieval,
-            structured evaluation, and the FastAPI services and persistence
-            underneath. Deep learning too: a BiLSTM gesture recognizer at 98%
-            accuracy on wearable IMU sensors.
+            I build LLM, RAG and machine learning systems inside companies,
+            on their own data, and roll them out with the people who will use
+            them. My clients are in Saudi Arabia and Egypt.
           </p>
 
           <div className="motion-lift mt-10 flex flex-wrap gap-3" style={entrance(3)}>
             <Button href="#projects" size="lg">
-              View projects
+              See client work
             </Button>
             <Button href="#contact" variant="outline" size="lg">
               Get in touch
             </Button>
+            {siteConfig.cv && (
+              <Button
+                href={publicFile(siteConfig.cv)}
+                variant="outline"
+                size="lg"
+                download
+              >
+                Download CV
+              </Button>
+            )}
           </div>
 
+          <dl
+            className="motion-lift mt-12 grid max-w-[40rem] grid-cols-3 gap-6 border-t border-line pt-6"
+            style={entrance(4)}
+          >
+            {proof.map((item) => (
+              <div key={item.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-2 text-small text-muted-foreground">
+                  {item.label}
+                </dt>
+                <dd className="text-h2 text-foreground tabular-nums">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
           {/*
-            The way into the 3D city. Rendered only where the scene can
+            The way into the 3D harbour. Rendered only where the scene can
             actually run, so it never promises something the device cannot
             deliver — and the project cards carry the same work regardless.
           */}
-          <div className="motion-lift mt-8 max-w-[34rem]" style={entrance(4)}>
-            <WorldOverlay label="Enter the world" />
+          <div className="motion-lift mt-8 max-w-[40rem]" style={entrance(5)}>
+            <WorldOverlay />
           </div>
 
           {socialLinks.length > 0 && (
             <ul
               className="motion-lift mt-10 flex flex-wrap items-center gap-x-6 gap-y-2"
-              style={entrance(5)}
+              style={entrance(6)}
             >
               {socialLinks.map((link) => (
                 <li key={link.label}>
@@ -194,38 +214,6 @@ export function Hero({ id = "home" }: HeroProps): React.ReactElement {
             </ul>
           )}
         </div>
-      </div>
-
-      {/*
-        System schematic. The rule is an element rather than a border so it
-        can draw itself, and BOOT waits until the band is actually on screen
-        — it sits below the fold at every common viewport.
-      */}
-      <div className="mt-20 sm:mt-28">
-        {/* Part of the Hero's own entrance, so it is never held. */}
-        <div
-          aria-hidden="true"
-          className="motion-rule h-px w-full bg-line"
-          style={
-            motionVars(
-              heroDelay(2),
-              bootSequence.rail
-            ) as React.CSSProperties
-          }
-        />
-        <BootInView>
-          {/*
-            `SystemVisualization` sits inside the BOOT gate rather than
-            around it: the gate belongs to the band's place in the page,
-            while the scene belongs to the drawing it is laid over. Both
-            locate that drawing through the same `[data-boot-anchor]`, and
-            the wrapper's `position: relative` makes it the offset parent
-            the overlay is measured against.
-          */}
-          <SystemVisualization>
-            <SystemSchematic className="pt-10 sm:pt-12" />
-          </SystemVisualization>
-        </BootInView>
       </div>
     </SectionContainer>
   );

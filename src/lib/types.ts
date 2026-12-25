@@ -8,6 +8,8 @@
 
 export interface SiteConfig {
   name: string;
+  /** Job title, used wherever the site states one. */
+  role: string;
   title: string;
   description: string;
   url: string;
@@ -15,6 +17,8 @@ export interface SiteConfig {
     name: string;
     email: string;
   };
+  /** Path or URL of the CV, or null for no button. */
+  cv: string | null;
   social: {
     github?: string;
     linkedin?: string;

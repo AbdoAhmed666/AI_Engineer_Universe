@@ -1,48 +1,77 @@
 import { SectionContainer, SectionHeading } from "@/components/common";
 import { Reveal } from "@/components/motion";
 
-const experiences = [
+interface Experience {
+  readonly role: string;
+  readonly company: string;
+  readonly period: string;
+  readonly bullets: readonly string[];
+  readonly tech: readonly string[];
+}
+
+/** Newest first, matching the CV. Clients are described, never named. */
+const experiences: readonly Experience[] = [
   {
-    role: "Data Scientist & AI Instructor",
-    company: "Arabian Academy",
-    period: "Jul 2025 – Sep 2025",
+    role: "Forward Deployed AI Engineer (Freelance)",
+    company: "Healthcare marketing company, Saudi Arabia",
+    period: "Nov 2026 – Present",
     bullets: [
-      "Delivered advanced AI and Data Science training to 50+ college students",
-      "Supervised 10+ projects across Computer Vision, NLP, and LLM applications — contributing to 5 published prototypes",
-      "Developed project-based materials that increased class participation by 60% and retention by 25%",
+      "Engineered an AI sales assistant that drafts customer replies from the client’s files and a ~1,000-page catalog",
+      "Rolled out Phase 1 in 3 stages: locked, a 1-week trial beside the sales team, then go-live on written approval",
+      "Capped cost at 10–13 US cents per drafted reply and flagged every unsourced figure for human review",
+      "Wrote ~1,400 automated tests and a 30-question evaluation set; shipped 6 releases with daily backups",
     ],
-    tech: ["Machine Learning", "Computer Vision", "NLP", "LLMs", "Python"],
+    tech: ["LLMs", "AI Agents", "LLM Evaluation"],
   },
   {
-    role: "AI Instructor",
-    company: "I School Egypt",
-    period: "Mar 2025 – Aug 2025",
+    role: "AI Operations, Management Team",
+    company: "Skill Dynamic",
+    period: "Oct 2026 – Present",
     bullets: [
-      "Delivered 20+ practical AI and Python workshops to 100+ students",
-      "Used coding and project-based learning methodology",
+      "Lead AI adoption across departments and coach staff to use AI in daily work",
+      "Co-deliver AI training programs for client companies",
     ],
-    tech: ["Python", "AI", "Workshops"],
+    tech: ["AI Adoption", "Training"],
+  },
+  {
+    role: "Freelance AI Engineer",
+    company: "Wholesale auto-parts distributor, Egypt",
+    period: "Sep 2026 – Present",
+    bullets: [
+      "Shipped an Arabic Telegram assistant, in use by the owner since September 2026",
+      "Benchmarked demand forecasts on 68 weeks of sales across ~1,100 items, re-run daily to promote the better model",
+      "Synced a legacy SQL Server 2008 database every 30 minutes at 0 EGP per month hosting",
+    ],
+    tech: ["Python", "SQL Server", "scikit-learn", "Flask"],
+  },
+  {
+    role: "Mentor (Independent Contractor)",
+    company: "Udacity, via eTeam / Accenture",
+    period: "Nov 2026 – Present",
+    bullets: [
+      "Mentor for learners in AI and machine learning programs, after passing Udacity’s technical interview",
+    ],
+    tech: ["Machine Learning", "AI"],
   },
   {
     role: "AI & Machine Learning Coach",
-    company: "Elharefa & Digital Egypt Pioneers Initiative (EDPI)",
-    period: "Oct 2024 – Jul 2025",
+    company: "Elharefa, Digital Egypt Pioneers Initiative (DEPI)",
+    period: "Oct 2024 – Present",
     bullets: [
-      "Mentored 90+ students in Machine Learning and AI Engineering through project-based development",
-      "Guided trainees through model development, evaluation, and deployment workflows",
-      "Supported 80%+ of trainees in achieving freelance or remote work opportunities",
+      "Coached 90+ trainees in Round 4 toward freelance-ready AI projects",
+      "Completed Round 5 in December 2026",
     ],
-    tech: ["Machine Learning", "AI Engineering", "Model Deployment", "Python"],
+    tech: ["Machine Learning", "AI Engineering", "Python"],
   },
   {
-    role: "AI & Data Science Instructor",
-    company: "YAT Learning Centers",
-    period: "Feb 2025",
+    role: "AI Instructor",
+    company: "Eyouth, Arabian Academy and iSchool Egypt",
+    period: "Mar 2025 – Oct 2026",
     bullets: [
-      "Delivered introductory AI and Data Science training with Python",
-      "Connected Machine Learning concepts to practical applications",
+      "Supervised 10+ AI projects, 5 of them published prototypes, and trained 50+ students at Arabian Academy",
+      "Led 20+ hands-on AI and Python workshops for 100+ students at iSchool Egypt",
     ],
-    tech: ["Python", "Machine Learning", "Data Science"],
+    tech: ["Python", "Computer Vision", "NLP", "LLMs"],
   },
 ];
 

@@ -10,7 +10,7 @@
  *
  * - Stages are horizontal slabs on an axonometric ground plane. A slab is
  *   the primitive a project building will later be stacked from, so the
- *   Hero and the project city are the same object at two scales.
+ *   diagram and the project harbour are the same data at two scales.
  * - The build phase sits *behind* the request path, because that is when it
  *   runs: once, ahead of time, feeding the line a query travels.
  * - The corpus is a lattice set further back and below, and retrieval

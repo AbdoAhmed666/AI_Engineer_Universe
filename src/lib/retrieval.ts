@@ -5,7 +5,7 @@
  * choice rather than a shortcut, and the reasoning is worth stating because
  * the obvious move here was embeddings:
  *
- * The corpus is fifty short documents whose vocabulary is mostly proper
+ * The corpus is seventy-odd short documents whose vocabulary is mostly proper
  * nouns — FAISS, FastAPI, BiLSTM, INT8, ESP32. Those are exactly the terms
  * a dense retriever is worst at and a lexical one is best at, and they are
  * what people actually ask about. Embeddings earn their place when a query
@@ -72,7 +72,13 @@ const ALIASES: ReadonlyMap<string, readonly string[]> = new Map([
   ["login", ["jwt", "authentication", "session"]],
   ["frontend", ["next.js", "react", "client", "interface"]],
   ["backend", ["fastapi", "service", "rest", "api"]],
-  ["testing", ["evaluation", "scoring"]],
+  ["testing", ["tests", "automated", "evaluation"]],
+  ["test", ["tests", "automated"]],
+  ["numbers", ["figure", "unsourced"]],
+  ["hallucinate", ["unsourced", "figure", "grounded"]],
+  ["hallucination", ["unsourced", "figure", "grounded"]],
+  ["cost", ["cents", "capped"]],
+  ["customers", ["client", "customer"]],
   ["evaluate", ["evaluation", "scoring", "feedback"]],
   ["team", ["led", "5-member", "lifecycle"]],
   ["lead", ["led", "5-member", "team"]],

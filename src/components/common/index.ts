@@ -13,3 +13,4 @@ export type { SectionContainerProps } from "./SectionContainer";
 
 export { SectionHeading } from "./SectionHeading";
 export type { SectionHeadingProps } from "./SectionHeading";
+export { WorkMedia, type WorkMediaProps } from "./WorkMedia";

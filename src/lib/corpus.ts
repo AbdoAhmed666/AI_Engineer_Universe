@@ -7,10 +7,10 @@
  * answered, and the retrieval returning nothing is how that happens.
  *
  * Every document carries a `cite`: the place on this site the claim comes
- * from. That is the same rule the city is drawn by, applied to text — a
+ * from. That is the same rule the harbour is drawn by, applied to text — a
  * grounded answer and a derived building are the same idea.
  *
- * Small on purpose. Three projects, nine stages and a dozen layers come to
+ * Small on purpose. Five projects, nine stages and two dozen layers come to
  * a few dozen short documents, which is why this needs no vector database:
  * the whole corpus and its embeddings fit in a file.
  *
@@ -56,18 +56,19 @@ export function getCorpus(): readonly CorpusDocument[] {
 
   for (const project of projectDetails) {
     const name = projectNames[project.id];
+    const href = `#${project.id}`;
 
     docs.push({
       id: `project:${project.id}`,
-      text: `${name} — ${project.tag}. ${project.description} Built with ${project.tech.join(", ")}. Source: ${project.github}`,
-      cite: { label: name, kind: "project", href: "#projects" },
+      text: `${name} — ${project.tag}.${project.client ? ` Client: ${project.client}.` : ""} ${project.description} Built with ${project.tech.join(", ")}.${project.links.length ? ` Source: ${project.links[0].href}` : ""}`,
+      cite: { label: name, kind: "project", href },
     });
 
     project.capabilities.forEach((capability, index) => {
       docs.push({
         id: `capability:${project.id}:${index}`,
         text: `${name}: ${capability}`,
-        cite: { label: name, kind: "capability", href: "#projects" },
+        cite: { label: name, kind: "capability", href },
       });
     });
 
@@ -76,7 +77,7 @@ export function getCorpus(): readonly CorpusDocument[] {
       docs.push({
         id: `deployment:${project.id}`,
         text: `${name} is deployed on ${targets.join(", ")}.`,
-        cite: { label: name, kind: "deployment", href: "#projects" },
+        cite: { label: name, kind: "deployment", href },
       });
     }
 
@@ -88,7 +89,7 @@ export function getCorpus(): readonly CorpusDocument[] {
       docs.push({
         id: `layer:${project.id}:${layer.id}`,
         text: `${name} has a ${layer.label} layer made of: ${parts}.${stages}`,
-        cite: { label: `${name} · ${layer.label}`, kind: "layer", href: "#projects" },
+        cite: { label: `${name} · ${layer.label}`, kind: "layer", href },
       });
     }
   }
@@ -98,7 +99,7 @@ export function getCorpus(): readonly CorpusDocument[] {
     docs.push({
       id: `stage:${stage.id}`,
       text: `${stage.label} is stage ${index + 1} of ${pipeline.stages.length} in the ${pipeline.title.toLowerCase()}, in the ${stage.phase} phase. ${stage.role} It uses ${stage.technologies.join(", ")}. It is substantiated by ${behind}.`,
-      cite: { label: `Pipeline · ${stage.label}`, kind: "stage", href: "#home" },
+      cite: { label: `Pipeline · ${stage.label}`, kind: "stage", href: "#system" },
     });
   });
 
