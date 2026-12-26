@@ -133,4 +133,4 @@ there.
 
 ---
 
-📧 abdoibrahim122000@gmail.com · 💼 [LinkedIn](https://www.linkedin.com/in/abdelrhman-ahmed-92a432260)
+📧 abdoibrahim122000@gmail.com · 💼 [LinkedIn](https://www.linkedin.com/in/abdelrhmanahmed-ai)

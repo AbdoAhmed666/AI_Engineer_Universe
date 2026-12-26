@@ -33,7 +33,7 @@ export const siteConfig: SiteConfig = {
   cv: "/Abdelrhman_Ahmed_AI_Engineer_CV.pdf",
   social: {
     github: "https://github.com/AbdoAhmed666",
-    linkedin: "https://www.linkedin.com/in/abdelrhman-ahmed-92a432260",
+    linkedin: "https://www.linkedin.com/in/abdelrhmanahmed-ai",
     email: "abdoibrahim122000@gmail.com",
   },
 };

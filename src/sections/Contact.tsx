@@ -8,7 +8,7 @@ const { social, cv } = siteConfig;
 
 const contacts = [
   { label: "Email", href: `mailto:${social.email}`, display: social.email, external: false },
-  { label: "LinkedIn", href: social.linkedin ?? "#", display: "linkedin.com/in/abdelrhman-ahmed", external: true },
+  { label: "LinkedIn", href: social.linkedin ?? "#", display: "linkedin.com/in/abdelrhmanahmed-ai", external: true },
   { label: "GitHub", href: social.github ?? "#", display: "github.com/AbdoAhmed666", external: true },
 ];
 
