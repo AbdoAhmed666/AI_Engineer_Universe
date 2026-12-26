@@ -101,9 +101,8 @@ export function Hero({ id = "home" }: HeroProps): React.ReactElement {
         <div className="motion-lift md:pt-3" style={entrance(0)}>
           {/*
             The portrait leads the identity column so it is clear whose site
-            this is before anything else is read. The source photograph is a
-            wide, full-length shot, so the image is scaled up and anchored to
-            its top edge to frame the head rather than the whole scene.
+            this is before anything else is read. The file is already cropped
+            to this 4:5 frame, so it needs no scaling here.
           */}
           <div className="relative mb-5 aspect-[4/5] w-32 overflow-hidden rounded-lg border border-line">
             <Image
@@ -115,9 +114,9 @@ export function Hero({ id = "home" }: HeroProps): React.ReactElement {
               src={publicFile("/me.jpg")}
               alt={siteConfig.author.name}
               fill
-              sizes="272px"
+              sizes="128px"
               priority
-              className="origin-top scale-[1.65] object-cover object-[46%_top]"
+              className="object-cover"
             />
           </div>
           <p className="font-mono text-small text-foreground">
