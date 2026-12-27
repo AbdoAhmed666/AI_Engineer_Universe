@@ -52,8 +52,8 @@ const ENGLISH: readonly Case[] = [
   // Project-level questions.
   { q: "what was his graduation project?", expect: "Gesture" },
   { q: "tell me about the interview agent", expect: "Interview Agent" },
-  { q: "has he led a team?", expect: "5-member" },
-  { q: "what hardware has he worked with?", expect: "ESP32" },
+  { q: "has he led a team?", expect: "8-member" },
+  { q: "what hardware has he worked with?", expect: "ESP8266" },
 
   // Client work: the first thing a visitor asks about.
   { q: "what has he built for paying clients?", expect: "client" },
@@ -89,8 +89,8 @@ const ARABIC: readonly Case[] = [
   { q: "إيه قاعدة البيانات اللي بيستخدمها؟", expect: "PostgreSQL" },
   { q: "بيعمل البحث إزاي؟", expect: "FAISS" },
   { q: "إيه مشروع التخرج بتاعه؟", expect: "Gesture" },
-  { q: "قاد فريق قبل كده؟", expect: "5-member" },
-  { q: "إيه الأجهزة اللي اشتغل عليها؟", expect: "ESP32" },
+  { q: "قاد فريق قبل كده؟", expect: "8-member" },
+  { q: "إيه الأجهزة اللي اشتغل عليها؟", expect: "ESP8266" },
   { q: "بيقيّم مخرجات النموذج إزاي؟", expect: "Evaluation" },
   { q: "عنده حاجة في تصغير النماذج؟", expect: "quantization" },
   { q: "بيعمل تسجيل الدخول إزاي؟", expect: "JWT" },
@@ -112,7 +112,7 @@ const ARABIC: readonly Case[] = [
 
   // Spelling variants that must fold onto the same lookup.
   { q: "هو يعرف دوكر", expect: "Docker" },
-  { q: "ايه الاجهزه اللي اشتغل عليها", expect: "ESP32" },
+  { q: "ايه الاجهزه اللي اشتغل عليها", expect: "ESP8266" },
 
   // Should find nothing: the site makes no such claim.
   { q: "هو يعرف Kubernetes؟", expect: "" },

@@ -93,7 +93,7 @@ export interface ProjectArchitecture {
  *
  * The gesture system was a control structure here for as long as this file
  * described it as a model with sensors attached. Its repositories document
- * five stacked layers — an ESP32 bridge, a cleaned 300k-sample dataset, two
+ * five stacked layers — an ESP8266 bridge, a cleaned 300k-sample dataset, two
  * model families, a WebSocket service with a realtime database, and a React
  * client — which is a full stack and therefore a tower.
  */
@@ -452,13 +452,13 @@ export const architectures: Record<ProjectId, ProjectArchitecture> = {
         stages: [],
         modules: [
           {
-            label: "ESP32 bridge",
+            label: "ESP8266 bridge",
             source:
-              "ESP32 bridge streaming six-axis IMU data over WebSocket, with IP registration and auto-reconnect",
+              "ESP8266 bridge streaming six-axis IMU data over WebSocket, with IP registration and auto-reconnect",
           },
           {
             label: "IMU stream",
-            source: "98% gesture recognition accuracy with BiLSTM + IMU sensors",
+            source: "95–98% validation accuracy with BiLSTM + IMU sensors",
           },
         ],
       },
@@ -471,22 +471,22 @@ export const architectures: Record<ProjectId, ProjectArchitecture> = {
           {
             label: "300k motion samples",
             source:
-              "300,000-sample motion dataset: median-filter cleaning, standard-scaler normalization, feature extraction",
+              "300,000-row motion dataset after augmentation: median-filter cleaning, standard-scaler normalization, feature extraction",
           },
           {
             label: "Cleaning",
             source:
-              "300,000-sample motion dataset: median-filter cleaning, standard-scaler normalization, feature extraction",
+              "300,000-row motion dataset after augmentation: median-filter cleaning, standard-scaler normalization, feature extraction",
           },
           {
             label: "Normalization",
             source:
-              "300,000-sample motion dataset: median-filter cleaning, standard-scaler normalization, feature extraction",
+              "300,000-row motion dataset after augmentation: median-filter cleaning, standard-scaler normalization, feature extraction",
           },
           {
             label: "Feature extraction",
             source:
-              "300,000-sample motion dataset: median-filter cleaning, standard-scaler normalization, feature extraction",
+              "300,000-row motion dataset after augmentation: median-filter cleaning, standard-scaler normalization, feature extraction",
           },
         ],
       },
@@ -498,7 +498,7 @@ export const architectures: Record<ProjectId, ProjectArchitecture> = {
         modules: [
           {
             label: "BiLSTM",
-            source: "98% gesture recognition accuracy with BiLSTM + IMU sensors",
+            source: "95–98% validation accuracy with BiLSTM + IMU sensors",
           },
           {
             label: "Random Forest",
@@ -511,8 +511,8 @@ export const architectures: Record<ProjectId, ProjectArchitecture> = {
               "Two model families for fixed and animated gestures: Keras LSTM and Random Forest, with their own encoders and scalers",
           },
           {
-            label: "Latency optimization",
-            source: "35% inference latency reduction through model optimization",
+            label: "First approach, 81%",
+            source: "Replaced the first approach, DTW with an RCE network, which reached about 81%",
           },
         ],
       },

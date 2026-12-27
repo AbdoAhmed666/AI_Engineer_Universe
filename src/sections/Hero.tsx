@@ -38,7 +38,7 @@ export interface HeroProps {
 const proof = [
   { value: "2", label: "paying clients" },
   { value: "1,500+", label: "automated tests behind them" },
-  { value: "240+", label: "people trained in applied AI" },
+  { value: "350+", label: "people trained in applied AI" },
 ] as const;
 
 /**

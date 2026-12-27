@@ -25,7 +25,7 @@ const experiences: readonly Experience[] = [
   },
   {
     role: "AI Operations, Management Team",
-    company: "Skill Dynamic",
+    company: "SkillsDynamix",
     period: "Oct 2026 – Present",
     bullets: [
       "Lead AI adoption across departments and coach staff to use AI in daily work",
@@ -58,7 +58,7 @@ const experiences: readonly Experience[] = [
     company: "Elharefa, Digital Egypt Pioneers Initiative (DEPI)",
     period: "Oct 2024 – Present",
     bullets: [
-      "Coached 90+ trainees in Round 4 toward freelance-ready AI projects",
+      "Coached 200+ trainees across several rounds toward freelance-ready AI projects",
       "Completed Round 5 in December 2026",
     ],
     tech: ["Machine Learning", "AI Engineering", "Python"],

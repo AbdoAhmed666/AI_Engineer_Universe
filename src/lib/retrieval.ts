@@ -6,7 +6,7 @@
  * the obvious move here was embeddings:
  *
  * The corpus is seventy-odd short documents whose vocabulary is mostly proper
- * nouns — FAISS, FastAPI, BiLSTM, INT8, ESP32. Those are exactly the terms
+ * nouns — FAISS, FastAPI, BiLSTM, INT8, ESP8266. Those are exactly the terms
  * a dense retriever is worst at and a lexical one is best at, and they are
  * what people actually ask about. Embeddings earn their place when a query
  * paraphrases the corpus; a recruiter typing "Docker" is not paraphrasing.
@@ -38,7 +38,7 @@ import { getCorpus, type CorpusDocument } from "./corpus";
  *
  * The eval found the only class of question this retriever fails: one
  * whose words appear nowhere in the corpus. "Making models smaller or
- * faster" is quantization; "what hardware" is an ESP32. A dense pass is
+ * faster" is quantization; "what hardware" is an ESP8266. A dense pass is
  * the usual fix, but it needs a model at query time, and the corpus
  * vocabulary here is small, closed and changes only when a project does —
  * so the failing bridges can simply be written down.
@@ -57,10 +57,10 @@ const ALIASES: ReadonlyMap<string, readonly string[]> = new Map([
   ["speed", ["latency", "optimization"]],
   ["optimize", ["quantization", "latency", "optimization"]],
   ["compress", ["quantization", "int8"]],
-  ["hardware", ["esp32", "imu", "sensors", "iot", "wearable"]],
-  ["device", ["esp32", "imu", "sensors", "iot"]],
-  ["board", ["esp32"]],
-  ["embedded", ["esp32", "imu", "iot"]],
+  ["hardware", ["esp8266", "imu", "sensors", "iot", "wearable"]],
+  ["device", ["esp8266", "imu", "sensors", "iot"]],
+  ["board", ["esp8266"]],
+  ["embedded", ["esp8266", "imu", "iot"]],
   ["container", ["docker"]],
   ["containers", ["docker"]],
   ["deployment", ["docker", "railway", "azure", "deployed"]],
@@ -80,8 +80,8 @@ const ALIASES: ReadonlyMap<string, readonly string[]> = new Map([
   ["cost", ["cents", "capped"]],
   ["customers", ["client", "customer"]],
   ["evaluate", ["evaluation", "scoring", "feedback"]],
-  ["team", ["led", "5-member", "lifecycle"]],
-  ["lead", ["led", "5-member", "team"]],
+  ["team", ["led", "8-member", "lifecycle"]],
+  ["lead", ["led", "8-member", "team"]],
   ["study", ["graduation", "project"]],
   ["university", ["graduation"]],
 ]);

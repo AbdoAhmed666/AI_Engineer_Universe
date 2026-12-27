@@ -163,10 +163,10 @@ export const ARABIC_ALIASES: ReadonlyMap<string, readonly string[]> = new Map([
   ["امان", ["jwt", "authentication"]],
 
   // Hardware.
-  ["اجهزه", ["esp32", "imu", "sensors", "iot", "wearable"]],
-  ["جهاز", ["esp32", "imu", "sensors", "wearable"]],
-  ["هاردوير", ["esp32", "imu", "sensors"]],
-  ["حساسات", ["sensors", "imu", "esp32"]],
+  ["اجهزه", ["esp8266", "imu", "sensors", "iot", "wearable"]],
+  ["جهاز", ["esp8266", "imu", "sensors", "wearable"]],
+  ["هاردوير", ["esp8266", "imu", "sensors"]],
+  ["حساسات", ["sensors", "imu", "esp8266"]],
   ["مستشعر", ["sensors", "imu"]],
 
   // The projects themselves.
@@ -210,8 +210,8 @@ export const ARABIC_ALIASES: ReadonlyMap<string, readonly string[]> = new Map([
   ["اختبارات", ["tests", "automated"]],
 
   // Work and process.
-  ["فريق", ["team", "5-member", "led", "development"]],
-  ["قياده", ["led", "team", "5-member"]],
+  ["فريق", ["team", "8-member", "led", "development"]],
+  ["قياده", ["led", "team", "8-member"]],
   ["خبره", ["production", "built", "project"]],
   ["لغه", ["python", "typescript"]],
   ["بايثون", ["python"]],

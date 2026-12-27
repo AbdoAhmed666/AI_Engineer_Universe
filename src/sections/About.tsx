@@ -39,7 +39,7 @@ export default function About() {
             approves before anything goes out.
           </p>
           <p className="mb-4 text-body text-muted-foreground">
-            I also teach. I’ve trained 240+ students and professionals in applied AI.
+            I also teach. I’ve trained 350+ students and professionals in applied AI.
           </p>
         </Reveal>
 
