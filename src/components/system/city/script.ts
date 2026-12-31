@@ -7,19 +7,104 @@
  * are the same in both languages.
  *
  * `id` is also the name of the recording:
- * `public/city/voice/<en|ar>/<id>.mp3`. A line with no recording is shown for
+ * `public/city/voice/<en|ar>/<id>.mp3`. In a conversation each turn has its own. A line with no recording is shown for
  * as long as it takes to read, so files can be added one at a time.
  */
+
+import { storehouseOpen } from "./opening";
 
 export type Language = "en" | "ar";
 export type Text = Readonly<Record<Language, string>>;
 
+/** Who is speaking: the guide, or his friend at the storehouse. */
+export type Speaker = "keeper" | "sayed";
+
+/** One person's turn in a conversation. Its recording has a name of its own. */
+export interface Turn {
+  readonly name: string;
+  readonly who: Speaker;
+  readonly say: Text;
+  /** Said only until the storehouse opens, and then left out. */
+  readonly before?: true;
+}
+
 export interface Line {
   readonly title: Text;
   readonly say: Text;
+  /** What is said there when it is a conversation; `say` is its first turn. */
+  readonly turns?: readonly Turn[];
   /** Said on the way there. Its recording is `<id>-way`. */
   readonly way?: Text;
 }
+
+/** The guide and Sayed, by the ledger. */
+const chat: readonly Turn[] = [
+  {
+    name: "chat-01-keeper", who: "keeper",
+    say: {
+      en: "Sayed, I brought you a guest. Try smiling. Once a year won't hurt.",
+      ar: "يا عم سيد، جايبلك ضيف. ابتسم يا راجل، مرة في السنة مش هتخسّرك حاجة.",
+    },
+  },
+  {
+    name: "chat-02-sayed", who: "sayed",
+    say: {
+      en: "Welcome to the guest. And to the man who has owed me a crate since 1987.",
+      ar: "أهلًا بالضيف. وأهلًا باللي عليه صندوق من سنة 1987.",
+    },
+  },
+  {
+    name: "chat-03-keeper", who: "keeper",
+    say: { en: "I gave it back! I swear I gave it back!", ar: "رجّعته! والله رجّعته!" },
+  },
+  {
+    name: "chat-04-sayed", who: "sayed",
+    say: {
+      en: "The ledger says he took a crate, on a Tuesday, at ten past four, eating a biscuit. It has no line that says he brought it back.",
+      ar: "الدفتر بيقول: خد صندوق، يوم تلات، الساعة أربعة وعشرة، وكان بياكل سميط. مفيش سطر بيقول رجّعه.",
+    },
+  },
+  {
+    name: "chat-05-keeper", who: "keeper",
+    say: {
+      en: "So it remembers my biscuit, but not my honest face?",
+      ar: "يعني فاكر السميط، وناسي إني راجل محترم؟",
+    },
+  },
+  {
+    name: "chat-06-sayed", who: "sayed",
+    say: {
+      en: "The ledger never forgets. You forgot my birthday, three years in a row.",
+      ar: "الدفتر مابينساش. إنت اللي نسيت عيد ميلادي، تلات سنين ورا بعض.",
+    },
+  },
+  {
+    name: "chat-07-keeper", who: "keeper",
+    say: { en: "Because you never tell me how old you are!", ar: "ما إنت عمرك ما قلت عندك كام سنة!" },
+  },
+  {
+    name: "chat-08-sayed", who: "sayed",
+    say: { en: "You don't have permission to read that.", ar: "المعلومة دي محتاجة صلاحيات." },
+  },
+  {
+    name: "chat-09-keeper", who: "keeper", before: true,
+    say: { en: "And when do you open? Or is that a secret too?", ar: "طب المخزن بيفتح إمتى؟ ولا دي كمان سر؟" },
+  },
+  {
+    name: "chat-10-sayed", who: "sayed", before: true,
+    say: {
+      en: "January 10. The lessons, the games and the first episode all start that day. Your guest came early, so you two can't be related.",
+      ar: "يوم 10 يناير. الدروس والألعاب وأول حلقة، كله بيبدأ يومها. والضيف جه بدري، يعني أكيد مش قريبك.",
+    },
+  },
+  {
+    name: "chat-11-keeper", who: "keeper",
+    say: {
+      en: "Come on, up we go, before he charges me for standing here.",
+      ar: "يلا نطلع، قبل ما يحسبلي إيجار الوقفة.",
+    },
+  },
+];
 
 export const script = {
   street: {
@@ -106,12 +191,60 @@ export const script = {
     },
   },
 
+  // Sales Assistant ---------------------------------------------------------
+  "tower-door": {
+    title: { en: "Sales Assistant", ar: "المنارة" },
+    way: {
+      en: "Next one is all the way down by the sea. It's a long walk, so I'll skip the part where I complain.",
+      ar: "اللي بعده هناك عند البحر. المشوار طويل، فهعدّي الحتة اللي بشتكي فيها.",
+    },
+    say: {
+      en: "The lighthouse. An AI sales assistant for a healthcare marketing client in Saudi Arabia, since November 2026. It drafts the replies, and a person approves every one. Who is the client? Nice try. I keep lamps, and I keep secrets.",
+      ar: "المنارة. مساعد مبيعات لعميل تسويق طبي في السعودية، من نوفمبر 2026. بيكتب مسودة الرد، وكل رد لازم إنسان يوافق عليه. مين العميل؟ حلوة دي. أنا بحرس الفوانيس، وبحرس الأسرار.",
+    },
+  },
+  "tower-knowledge": {
+    title: { en: "Ground floor: knowledge", ar: "الدور الأرضي: المعرفة" },
+    say: {
+      en: "The company's own files, and a catalog of about 1,000 pages. It answers from these, and nothing else. It read the whole catalog. I fell asleep in the table of contents.",
+      ar: "ملفات الشركة نفسها، وكتالوج حوالي 1,000 صفحة. ومنهم بيكتب الردود. قرا الكتالوج كله. أنا نمت في الفهرس.",
+    },
+  },
+  "tower-drafting": {
+    title: { en: "First floor: drafting", ar: "الدور الأول: المسودات" },
+    say: {
+      en: "It writes a reply from those files. Any figure without a source gets a red flag, so a person checks it. And each draft costs 10 to 13 US cents. My opinions are free, and look where that got me.",
+      ar: "بيكتب الرد من الملفات دي. وأي رقم مالوش مصدر بياخد علم أحمر، عشان إنسان يراجعه. والمسودة بتتكلف من 10 لـ 13 سنت أمريكي. أنا كلامي ببلاش، وشوف وصّلني لفين.",
+    },
+  },
+  "tower-evaluation": {
+    title: { en: "Second floor: evaluation", ar: "الدور التاني: التقييم" },
+    say: {
+      en: "Oh, I love this room. About 1,400 automated tests, one little lamp for each, and an exam of 30 questions. Imagine lighting all of these with matches. I did imagine it. I had to sit down.",
+      ar: "آه، الأوضة دي حبيبتي. حوالي 1,400 اختبار أوتوماتيك، لكل واحد لمبة، وامتحان من 30 سؤال. تخيّل تولّعهم كلهم بالكبريت. أنا تخيّلت. وقعدت أستريح.",
+    },
+  },
+  "tower-releases": {
+    title: { en: "Third floor: releases", ar: "الدور التالت: الإصدارات" },
+    say: {
+      en: "Three gates. First, locked. Then a one-week trial beside the sales team. Then live, and only on written approval. Six releases so far, and a backup every day. My backup is a second box of matches.",
+      ar: "تلات بوابات. الأول مقفول. وبعدين تجربة أسبوع جنب فريق المبيعات. وبعدين التشغيل، وبموافقة مكتوبة بس. ستة إصدارات لحد دلوقتي، ونسخة احتياطي كل يوم. أنا الاحتياطي بتاعي علبة كبريت تانية.",
+    },
+  },
+  "tower-review": {
+    title: { en: "Top of the tower: human review", ar: "قمة المنارة: المراجعة البشرية" },
+    say: {
+      en: "Every reply starts as a draft. A person reads it, and then decides. The big light only comes on when somebody says yes. That's how it should be, with lamps and with everything else.",
+      ar: "كل رد بيبدأ مسودة. إنسان يقراه، وبعدين يقرر. والنور الكبير مابينوّرش غير لما حد يقول آه. وده الأصول، في اللمض وفي أي حاجة تانية.",
+    },
+  },
+
   // Knowledge Assistant -----------------------------------------------------
   "library-door": {
     title: { en: "Knowledge Assistant", ar: "المكتبة" },
     way: {
-      en: "Across the road now. Mind the tram. It never moves, but it likes the attention.",
-      ar: "هنعدّي الشارع. خد بالك من الترام، عمره ما اتحرك، بس بيحب نعمله حساب.",
+      en: "Back up the street, to the library. Mind the tram. It never moves, but it likes the attention.",
+      ar: "نرجع على أول الشارع، عند المكتبة. خد بالك من الترام، عمره ما اتحرك، بس بيحب نعمله حساب.",
     },
     say: {
       en: "The library. This one is an assistant that answers from its own documents, not off the top of its head. A librarian who has actually read the books! Do you know how rare that is?",
@@ -277,6 +410,52 @@ export const script = {
     },
   },
 
+  // Am Sayed's storehouse ---------------------------------------------------
+  "storehouse-door": {
+    title: { en: "Am Sayed's Storehouse", ar: "مخزن عم سيد" },
+    way: {
+      en: "Next door is my old friend Sayed. He'll say I owe him a crate. Don't believe him.",
+      ar: "جنبه على طول صاحبي عم سيد. هيقولك إن عليا صندوق ليه. ماتصدقوش.",
+    },
+    say: {
+      en: "Am Sayed's storehouse. A free place to learn the ideas in a famous book about databases, Designing Data-Intensive Applications, in everyday Egyptian Arabic. Sayed plays the database. Forty years, and he still counts the boxes out loud.",
+      ar: "مخزن عم سيد. مكان ببلاش نتعلم فيه أفكار كتاب مشهور في الداتابيز، اسمه Designing Data-Intensive Applications، بالمصري بتاعنا. وعم سيد هو الداتابيز. أربعين سنة، ولسه بيعد الصناديق بصوت عالي.",
+    },
+  },
+  "storehouse-shelves": {
+    title: { en: "Ground floor: 14 crates", ar: "الدور الأرضي: 14 صندوق" },
+    say: {
+      en: "Fourteen chapters, so fourteen crates, with 63 lessons on top of them. The explanations and drawings are our own. The book stays with the people who wrote it. Ask Sayed for any lesson, and he knows the shelf. I asked him for my umbrella. He said, which year?",
+      ar: "14 شابتر، يعني 14 صندوق، وفوقيهم 63 درس. الشرح والرسم من عندنا، والكتاب لأصحابه. اطلب من عم سيد أي درس، يقولك على أنهي رف. طلبت منه شمسيتي، قالي: سنة كام؟",
+    },
+  },
+  "storehouse-chat": {
+    title: { en: "Two old friends", ar: "صحاب من زمان" },
+    say: chat[0].say,
+    turns: chat,
+  },
+  "storehouse-videos": {
+    title: { en: "First floor: 85 episodes", ar: "الدور الأول: 85 حلقة" },
+    say: {
+      en: "85 short episodes, one small idea in each, and they come out one after another. Watch them all and it takes a little over two hours. My sister says goodbye on the phone for longer than that.",
+      ar: "85 حلقة قصيرة، كل حلقة فكرة واحدة صغيرة، وبتنزل واحدة ورا التانية. لو اتفرجت عليهم كلهم، حوالي ساعتين وربع. أختي بتقول مع السلامة في التليفون في أكتر من كده.",
+    },
+  },
+  "storehouse-games": {
+    title: { en: "Second floor: games", ar: "الدور التاني: الألعاب" },
+    say: {
+      en: "Every lesson has a small game, and mistakes are free. For a group there are three big ones. Something breaks, each player sees a different screen, and nobody has the whole story. We do that at home, and we call it dinner.",
+      ar: "كل درس معاه لعبة، والغلط فيها ببلاش. وللشلة فيه تلات ألعاب كبار: حاجة بتقع، وكل واحد شايف شاشة غير التاني، ومحدش معاه الحكاية كلها. إحنا في البيت بنلعبها كل يوم، واسمها الغدا.",
+    },
+  },
+  "storehouse-exercises": {
+    title: { en: "Top floor: exercises", ar: "آخر دور: التمارين" },
+    say: {
+      en: "And here you write the code yourself, a Python exercise for every lesson. It runs in the browser and gets checked on the spot, with nothing to install. The last thing I installed was a light bulb. Still going.",
+      ar: "وهنا بتكتب الكود بإيدك، تمرين Python لكل درس. بيشتغل في المتصفح ويتصحّح في مكانه، من غير ما تركّب أي حاجة. أنا آخر حاجة ركّبتها كانت لمبة. ولسه منوّرة.",
+    },
+  },
+
   // Office ------------------------------------------------------------------
   "office-door": {
     title: { en: "Office", ar: "المكتب" },
@@ -304,58 +483,11 @@ export const script = {
     },
   },
 
-  // Sales Assistant ---------------------------------------------------------
-  "tower-door": {
-    title: { en: "Sales Assistant", ar: "المنارة" },
-    way: {
-      en: "Last one, all the way down by the sea. It's a long walk, so I'll skip the part where I complain.",
-      ar: "آخر واحدة، هناك عند البحر. المشوار طويل، فهعدّي الحتة اللي بشتكي فيها.",
-    },
-    say: {
-      en: "The lighthouse. An AI sales assistant for a healthcare marketing client in Saudi Arabia, since November 2026. It drafts the replies, and a person approves every one. Who is the client? Nice try. I keep lamps, and I keep secrets.",
-      ar: "المنارة. مساعد مبيعات لعميل تسويق طبي في السعودية، من نوفمبر 2026. بيكتب مسودة الرد، وكل رد لازم إنسان يوافق عليه. مين العميل؟ حلوة دي. أنا بحرس الفوانيس، وبحرس الأسرار.",
-    },
-  },
-  "tower-knowledge": {
-    title: { en: "Ground floor: knowledge", ar: "الدور الأرضي: المعرفة" },
-    say: {
-      en: "The company's own files, and a catalog of about 1,000 pages. It answers from these, and nothing else. It read the whole catalog. I fell asleep in the table of contents.",
-      ar: "ملفات الشركة نفسها، وكتالوج حوالي 1,000 صفحة. ومنهم بيكتب الردود. قرا الكتالوج كله. أنا نمت في الفهرس.",
-    },
-  },
-  "tower-drafting": {
-    title: { en: "First floor: drafting", ar: "الدور الأول: المسودات" },
-    say: {
-      en: "It writes a reply from those files. Any figure without a source gets a red flag, so a person checks it. And each draft costs 10 to 13 US cents. My opinions are free, and look where that got me.",
-      ar: "بيكتب الرد من الملفات دي. وأي رقم مالوش مصدر بياخد علم أحمر، عشان إنسان يراجعه. والمسودة بتتكلف من 10 لـ 13 سنت أمريكي. أنا كلامي ببلاش، وشوف وصّلني لفين.",
-    },
-  },
-  "tower-evaluation": {
-    title: { en: "Second floor: evaluation", ar: "الدور التاني: التقييم" },
-    say: {
-      en: "Oh, I love this room. About 1,400 automated tests, one little lamp for each, and an exam of 30 questions. Imagine lighting all of these with matches. I did imagine it. I had to sit down.",
-      ar: "آه، الأوضة دي حبيبتي. حوالي 1,400 اختبار أوتوماتيك، لكل واحد لمبة، وامتحان من 30 سؤال. تخيّل تولّعهم كلهم بالكبريت. أنا تخيّلت. وقعدت أستريح.",
-    },
-  },
-  "tower-releases": {
-    title: { en: "Third floor: releases", ar: "الدور التالت: الإصدارات" },
-    say: {
-      en: "Three gates. First, locked. Then a one-week trial beside the sales team. Then live, and only on written approval. Six releases so far, and a backup every day. My backup is a second box of matches.",
-      ar: "تلات بوابات. الأول مقفول. وبعدين تجربة أسبوع جنب فريق المبيعات. وبعدين التشغيل، وبموافقة مكتوبة بس. ستة إصدارات لحد دلوقتي، ونسخة احتياطي كل يوم. أنا الاحتياطي بتاعي علبة كبريت تانية.",
-    },
-  },
-  "tower-review": {
-    title: { en: "Top of the tower: human review", ar: "قمة المنارة: المراجعة البشرية" },
-    say: {
-      en: "Every reply starts as a draft. A person reads it, and then decides. The big light only comes on when somebody says yes. That's how it should be, with lamps and with everything else.",
-      ar: "كل رد بيبدأ مسودة. إنسان يقراه، وبعدين يقرر. والنور الكبير مابينوّرش غير لما حد يقول آه. وده الأصول، في اللمض وفي أي حاجة تانية.",
-    },
-  },
   goodnight: {
     title: { en: "Good night", ar: "تصبح على خير" },
     say: {
-      en: "And that's my street. You walked all of it. Well, I walked, you watched. If you want the man who built it, his office is just back there. Good night, and mind the step. There is no step.",
-      ar: "وده كان شارعي. مشيته كله. يعني، أنا مشيت وإنت اتفرجت. لو عايز اللي بناه، مكتبه ورانا على طول. تصبح على خير، وخد بالك من السلمة. مفيش سلمة.",
+      en: "And that's my street. You walked all of it. Well, I walked, you watched. The man who built it works right here, so leave him a word before you go. Good night, and mind the step. There is no step.",
+      ar: "وده كان شارعي. مشيته كله. يعني، أنا مشيت وإنت اتفرجت. واللي بناه مكتبه هنا، فسيبله كلمة قبل ما تمشي. تصبح على خير، وخد بالك من السلمة. مفيش سلمة.",
     },
   },
 } as const satisfies Record<string, Line>;
@@ -364,6 +496,10 @@ export type LineId = keyof typeof script;
 
 /** What a recording is called, without its folder and ending. */
 export const recordingName = (id: LineId, way: boolean): string => (way ? `${id}-way` : id);
+
+/** What is said at a stop, one speaker after the other. */
+export const turnsOf = (id: LineId, { say, turns }: Line): readonly Turn[] =>
+  turns ? turns.filter((turn) => !turn.before || !storehouseOpen) : [{ name: recordingName(id, false), who: "keeper", say }];
 
 /** How long a line stays when there is no voice, in seconds. */
 export function readingTime(text: string, language: Language): number {

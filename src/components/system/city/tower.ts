@@ -27,11 +27,6 @@ export const towerMarks: Marks = {
     guide: [12.7, -4.4], eye: [9.2, 1.8, -8.9], frame: { from: [8.2, 0.1, -3.2], to: [12.1, 3.4, -3.2] },
     tall: { guide: [12.3, -3.4], eye: [9.7, 1.8, -9.2], frame: { from: [8.4, 0.1, -3.2], to: [12.0, 3.3, -3.2] } },
   }),
-  goodnight: {
-    guide: [7.5, -3.5], shows: null, eye: [10.6, 1.8, -4.7],
-    frame: { from: [-60, -14, -18], to: [-60, 8, 0] },
-    tall: { guide: [7.6, -4.15], eye: [11.0, 1.8, -5.1], frame: { from: [-60, -12, -13], to: [-60, 6, 0] } },
-  },
 };
 
 const TESTS = { across: 56, up: 25 } as const;
@@ -382,7 +377,6 @@ export function createTower(tools: Tools, name: string): Interior {
   const lampNew = new THREE.Color("#fff0c4").multiplyScalar(2);
   const tint = new THREE.Color();
   let rtl = tools.language === "ar";
-  let approved = false;
 
   return {
     group: rooms.group,
@@ -450,10 +444,7 @@ export function createTower(tools: Tools, name: string): Interior {
         });
       }
       if (rooms.levels[4].visible) {
-        if (stop === "goodnight") approved = true;
-        else if (stop !== "" && stop !== "tower-review") approved = false;
-        const t = approved || still ? 1 : wake.light.step(stop, dt, still);
-        if (stop === "goodnight") wake.light.value = 1;
+        const t = wake.light.step(stop, dt, still);
         const down = between(t, 0.3, 0.42) - between(t, 0.5, 0.64);
         const over = between(t, 0.1, 0.3) - between(t, 0.6, 0.8);
         const y = floorY(4);
@@ -461,8 +452,7 @@ export function createTower(tools: Tools, name: string): Interior {
         seal.visible = t > 0.44;
         const on = between(t, 0.72, 0.95);
         flame.emissiveIntensity = 0.05 + on * 5;
-        // By the window the beam goes right past the visitor, so it stays faint there.
-        for (const beam of beams) beam.opacity = on * (stop === "goodnight" ? 0.07 : 0.2);
+        for (const beam of beams) beam.opacity = on * 0.2;
         lens.rotation.y = at * 0.32 * (still ? 0 : 1);
       }
     },

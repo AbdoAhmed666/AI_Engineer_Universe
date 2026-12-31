@@ -34,6 +34,7 @@ const FRONTS: readonly Front[] = [
   { id: "ai-interview-agent", side: 1, z: -17.2, width: 12.6, floors: 4, color: "#b9826a", trim: "#eed9c4", shutter: "#3d5a78" },
   { id: "academy", side: -1, z: -14.5, width: 13.4, floors: 4, color: "#a9b3ad", trim: "#eceee6", shutter: "#7a4a3a" },
   { id: "gesture-smart-home", side: 1, z: -30.5, width: 12.6, floors: 5, color: "#d1a765", trim: "#f3e2bd", shutter: "#5a4a72" },
+  { id: "storehouse", side: 1, z: -43.4, width: 12.4, floors: 4, color: "#8fae98", trim: "#f2e8cd", shutter: "#b5452f" },
   { id: "office", side: -1, z: -28, width: 12, floors: 2, color: "#c7937f", trim: "#f0dccb", shutter: "#35586a" },
 ];
 
@@ -68,7 +69,6 @@ const NEIGHBOURS: readonly Omit<Front, "id">[] = [
   { side: -1, z: 12.4, width: 13.4, floors: 5, color: "#c59a78", trim: "#efdcc6", shutter: "#4b5f7a" },
   { side: 1, z: 19.8, width: 12.6, floors: 5, color: "#aab0a8", trim: "#e8e9e0", shutter: "#70503e" },
   { side: -1, z: -41, width: 13, floors: 4, color: "#b8a27e", trim: "#eadfc6", shutter: "#4a6b5a" },
-  { side: 1, z: -43.5, width: 12.4, floors: 4, color: "#b58d78", trim: "#ecd9c8", shutter: "#3d5a78" },
 ];
 
 /** Lamp posts stand where two buildings meet, never before a door or a sign. */
@@ -431,7 +431,7 @@ export function createStreet(
   const blue = paint.flat("#2c5f86", 0.35, 0.1);
   const cream = paint.flat("#e9dfc6", 0.45);
   const warm = paint.glow("#ffdba0", 1.15);
-  const tz = -37;
+  const tz = -56;
   kit.box(blue, [2.3, 1.15, 9.5], [0, 1.0, tz], 0.12);
   kit.box(cream, [2.26, 0.2, 9.46], [0, 1.65, tz], 0.05);
   kit.box(warm, [2.12, 0.95, 9.3], [0, 2.15, tz]);

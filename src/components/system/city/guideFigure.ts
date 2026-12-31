@@ -26,6 +26,17 @@ function mesh(
   return result;
 }
 
+/** What a figure wears. The guide's own clothes are the ones left out. */
+export interface Dress {
+  readonly coat: string;
+  readonly coatDark: string;
+  readonly skin: string;
+  /** A knitted cap and round glasses, in place of the flat cap and scarf. */
+  readonly storekeeper: boolean;
+}
+
+const LAMP_KEEPER: Dress = { coat: "#22344f", coatDark: "#17243a", skin: "#b67d58", storekeeper: false };
+
 /** Eases an angle toward a goal at a rate that does not depend on frame time. */
 function toward(from: number, to: number, rate: number, dt: number): number {
   return from + (to - from) * (1 - Math.exp(-rate * dt));
@@ -59,11 +70,12 @@ export class GuideFigure {
   private headYaw = 0;
   private headPitch = 0;
 
-  constructor(lanternLight: THREE.PointLight) {
-    const cloth = this.material("#22344f", 0.86);
-    const clothDark = this.material("#17243a", 0.9);
+  /** @param lanternLight - The light in his lantern; without one his hand is empty. */
+  constructor(private readonly lanternLight: THREE.PointLight | null, dress: Dress = LAMP_KEEPER) {
+    const cloth = this.material(dress.coat, 0.86);
+    const clothDark = this.material(dress.coatDark, 0.9);
     const trousers = this.material("#3a3532", 0.92);
-    const skin = this.material("#b67d58", 0.62);
+    const skin = this.material(dress.skin, 0.62);
     const hair = this.material("#e6e0d4", 0.85);
     const scarf = this.material("#d99a35", 0.8);
     const leather = this.material("#3b2417", 0.5);
@@ -97,6 +109,8 @@ export class GuideFigure {
     // The opening of the coat, a darker seam down the front.
     this.body.add(mesh(this.keep(new THREE.BoxGeometry(0.008, 0.4, 0.012)), clothDark, 0.012, 1.16, 0.155));
 
+    if (dress.storekeeper) this.dressStorekeeper(hair);
+    else {
     // Scarf, with one end hanging.
     const wrap = mesh(this.keep(new THREE.TorusGeometry(0.088, 0.04, 10, 24)), scarf, 0, 1.455, 0.004);
     wrap.rotation.x = Math.PI / 2 + 0.12;
@@ -104,6 +118,7 @@ export class GuideFigure {
     const tail = mesh(this.keep(new THREE.BoxGeometry(0.075, 0.25, 0.022)), scarf, 0.07, 1.32, 0.15);
     tail.rotation.set(-0.12, 0, 0.1);
     this.body.add(tail);
+    }
 
     // Head: face, ears, nose, white moustache and brows, a flat cap.
     this.head.position.set(0, 1.5, 0.005);
@@ -142,6 +157,7 @@ export class GuideFigure {
     const nape = mesh(this.keep(new THREE.SphereGeometry(0.1, 18, 14)), hair, 0, 0.13, -0.036);
     nape.scale.set(1, 0.95, 0.86);
     this.head.add(nape);
+    if (!dress.storekeeper) {
     const cap = mesh(this.keep(new THREE.SphereGeometry(0.134, 26, 12, 0, Math.PI * 2, 0, Math.PI / 2)), clothDark, 0, 0.187, -0.008);
     cap.scale.set(1, 0.6, 1.08);
     cap.rotation.x = 0.06;
@@ -152,6 +168,7 @@ export class GuideFigure {
     peak.scale.z = 0.82;
     peak.rotation.x = 0.2;
     this.head.add(peak);
+    }
 
     // Limbs: a joint, a segment, a joint, a segment.
     const thigh = this.keep(new THREE.CapsuleGeometry(0.067, 0.3, 6, 14));
@@ -197,6 +214,7 @@ export class GuideFigure {
       this.elbows.push(elbow);
     }
 
+    if (!lanternLight) return;
     // The lantern hangs from the right hand and swings a little.
     const post = this.keep(new THREE.CylinderGeometry(0.006, 0.006, 0.16, 6));
     this.lantern.position.y = -0.3;
@@ -215,6 +233,30 @@ export class GuideFigure {
     lanternLight.position.set(0, -0.19, 0);
     this.lantern.add(lanternLight);
     this.elbows[0].add(this.lantern);
+  }
+
+  /** White collar, pens in the pocket, round glasses, a knitted cap. */
+  private dressStorekeeper(white: THREE.Material): void {
+    const wool = this.material("#f3ecdc", 0.95);
+    const rim = this.material("#14202e", 0.4);
+    const collar = mesh(this.keep(new THREE.TorusGeometry(0.082, 0.024, 10, 24)), white, 0, 1.445, 0.004);
+    collar.rotation.x = Math.PI / 2 + 0.12;
+    this.body.add(collar);
+    ["#ee4f37", "#fbf4e2"].forEach((color, k) =>
+      this.body.add(mesh(this.keep(new THREE.CapsuleGeometry(0.006, 0.05, 4, 8)), this.material(color, 0.5), 0.098 + k * 0.022, 1.27, 0.142)));
+    const cap = mesh(this.keep(new THREE.SphereGeometry(0.13, 26, 12, 0, Math.PI * 2, 0, Math.PI / 2)), wool, 0, 0.178, -0.008);
+    cap.scale.set(1, 0.72, 1.04);
+    this.head.add(cap);
+    const edge = mesh(this.keep(new THREE.TorusGeometry(0.124, 0.011, 8, 30)), wool, 0, 0.182, -0.008);
+    edge.rotation.x = Math.PI / 2;
+    this.head.add(edge);
+    for (const side of [-1, 1]) {
+      this.head.add(mesh(this.keep(new THREE.TorusGeometry(0.031, 0.0042, 8, 26)), rim, side * 0.041, 0.138, 0.122));
+      const arm = mesh(this.keep(new THREE.BoxGeometry(0.004, 0.005, 0.11)), rim, side * 0.098, 0.142, 0.07);
+      arm.rotation.y = side * 0.35;
+      this.head.add(arm);
+    }
+    this.head.add(mesh(this.keep(new THREE.BoxGeometry(0.022, 0.005, 0.005)), rim, 0, 0.144, 0.126));
   }
 
   private keep<T extends { dispose(): void }>(item: T): T {
@@ -264,6 +306,11 @@ export class GuideFigure {
     // Right arm carries the lantern forward, left arm swings or points.
     this.shoulders[0].rotation.set(-0.42 + Math.sin(this.phase) * 0.08 * s, 0, -0.16);
     this.elbows[0].rotation.x = -0.72;
+    if (!this.lanternLight) {
+      // Nothing to carry: the arm hangs, a little bent.
+      this.shoulders[0].rotation.set(-0.1, 0, -0.13);
+      this.elbows[0].rotation.x = -0.5 + Math.sin(this.time * 1.3) * 0.04;
+    }
     this.lantern.rotation.x = 1.14 + Math.sin(this.phase * 2) * 0.09 * s + Math.sin(this.time * 1.1) * 0.02;
 
     this.pointing = toward(this.pointing, pointAt && s < 0.25 ? 1 : 0, 4.5, dt);

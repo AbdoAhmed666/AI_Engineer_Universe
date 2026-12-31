@@ -6,7 +6,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Language } from "./script";
+import type { Language, Speaker } from "./script";
 import { CityStage } from "./stage";
 
 export interface CityWorldProps {
@@ -18,8 +18,8 @@ export interface CityWorldProps {
   readonly language: Language;
   /** Holds the walk where it is. */
   readonly paused: boolean;
-  /** Whether he is saying something. */
-  readonly talking: boolean;
+  /** Who is saying something, and which turn of a conversation it is. */
+  readonly talking: { readonly who: Speaker; readonly turn: number } | null;
   /** What the caption covers, in pixels, so the picture can keep clear of it. */
   readonly cover: { readonly width: number; readonly height: number };
   onMoving(moving: boolean): void;
@@ -117,7 +117,7 @@ export default function CityWorld({
   }, [paused]);
 
   useEffect(() => {
-    stageRef.current?.setTalking(talking);
+    stageRef.current?.setTalking(talking?.who ?? null, talking?.turn ?? 0);
   }, [talking]);
 
   useEffect(() => {

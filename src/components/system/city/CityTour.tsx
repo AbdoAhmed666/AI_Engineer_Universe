@@ -44,7 +44,7 @@ import { CityMap } from "./CityMap";
 import { firstStopOn, floorButton, getBuilding, tour } from "./cityPlan";
 import { Narrator, sentencesOf } from "./narrator";
 import { OPEN_CITY } from "./openCity";
-import { recordingName, type Language, type Text } from "./script";
+import { recordingName, turnsOf, type Language, type Speaker, type Text } from "./script";
 import { words } from "./words";
 
 const CityWorld = dynamic(() => import("./CityWorld"), { ssr: false });
@@ -116,11 +116,12 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
   const [hurry, setHurry] = useState(0);
   const [moving, setMoving] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [talking, setTalking] = useState(false);
+  /** Who is speaking, and which turn of a conversation it is. */
+  const [talking, setTalking] = useState<{ who: Speaker; turn: number } | null>(null);
   /** Whether he has said all he has to say here. */
   const [said, setSaid] = useState(false);
   /** What the caption shows: which of his two lines, and how far along. */
-  const [heard, setHeard] = useState({ stop: -1, way: false, sentence: 0, voiced: false });
+  const [heard, setHeard] = useState({ stop: -1, way: false, turn: 0, sentence: 0, voiced: false });
   const [muted, setMuted] = useState(false);
   const [language, setLanguage] = useState<Language>("en");
   const narratorRef = useRef<Narrator | null>(null);
@@ -142,7 +143,9 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
   const t = (text: Text) => text[language];
   const rtl = language === "ar";
   const finished = last && said;
-  const line = t(heard.way && current.way ? current.way : current.say);
+  const turns = turnsOf(current.id, current);
+  const turn = turns[heard.stop === stop && !heard.way ? Math.min(heard.turn, turns.length - 1) : 0];
+  const line = t(heard.way && current.way ? current.way : turn.say);
   const sentences = sentencesOf(line);
   // Links come at a building's last stop, and at the desk where he speaks of them.
   const linked =
@@ -206,37 +209,44 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
   useEffect(() => {
     const narrator = narratorRef.current;
     if (!speaking || !narrator) return;
-    const { id, say, way } = tour[stop];
+    const { id, way } = tour[stop];
     if (moving && !way) return;
+    const parts = moving && way ? [{ name: recordingName(id, true), who: "keeper" as const, say: way }] : turnsOf(id, tour[stop]);
     // A moment's grace, longer where a slow device may be about to set off, so
     // a walk that is about to start is not talked over.
-    const begin = window.setTimeout(() => {
-      setTalking(true);
+    const tell = (index: number, queued: boolean) => {
+      const { name, who, say } = parts[index];
       narrator.say(
         {
-          name: recordingName(id, moving),
-          text: (moving && way ? way : say)[language],
+          name,
+          text: say[language],
           language,
-          onSentence: (sentence, voiced) => setHeard({ stop, way: moving, sentence, voiced }),
+          onSentence: (sentence, voiced) => {
+            setTalking((now) => (now?.who === who && now.turn === index ? now : { who, turn: index }));
+            setHeard({ stop, way: moving, turn: index, sentence, voiced });
+          },
           onEnd: () => {
-            setTalking(false);
+            if (index + 1 < parts.length) return tell(index + 1, false);
+            setTalking(null);
             if (!moving) setSaid(true);
           },
         },
-        !moving
+        queued
       );
       const next = tour[stop + 1];
-      if (next) void narrator.prepare(language, recordingName(next.id, next.way !== undefined));
-    }, moving ? 80 : 260);
+      if (index + 1 < parts.length) void narrator.prepare(language, parts[index + 1].name);
+      else if (next) void narrator.prepare(language, next.way ? recordingName(next.id, true) : turnsOf(next.id, next)[0].name);
+    };
+    const begin = window.setTimeout(() => tell(0, !moving), moving ? 80 : 260);
     return () => window.clearTimeout(begin);
   }, [speaking, stop, moving, language]);
   useEffect(() => {
     const narrator = narratorRef.current;
     return () => {
       narrator?.hush();
-      setTalking(false);
+      setTalking(null);
       setSaid(false);
-      setHeard({ stop: -1, way: false, sentence: 0, voiced: false });
+      setHeard({ stop: -1, way: false, turn: 0, sentence: 0, voiced: false });
     };
   }, [speaking, stop, language]);
 
@@ -395,7 +405,7 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
                 still={still}
                 language={language}
                 paused={paused}
-                talking={talking && !paused}
+                talking={paused ? null : talking}
                 cover={cover}
                 onMoving={setMoving}
                 onReady={onReady}
@@ -492,9 +502,18 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
                 className="absolute inset-x-3 bottom-3 max-h-[calc(100%-5.5rem)] overflow-y-auto rounded-xl border border-line-strong bg-background/90 p-4 sm:right-6 sm:bottom-6 sm:left-auto sm:w-[25rem] sm:p-5 [@media(max-height:32rem)]:sm:right-3 [@media(max-height:32rem)]:sm:bottom-3 [@media(max-height:32rem)]:sm:w-[22rem] [@media(max-height:32rem)]:sm:p-4"
               >
                 <h3 className="text-body font-medium text-foreground">{t(current.title)}</h3>
+                {current.turns && (
+                  // Two people talk here: each has his name, in the color of his coat.
+                  <p
+                    aria-hidden="true"
+                    className={cn("mt-1.5 text-small font-medium", turn.who === "sayed" ? "text-[#4fc3b3]" : "text-[#f0b95a]", quiet && !paused && "invisible")}
+                  >
+                    {t(words[turn.who])}
+                  </p>
+                )}
                 {/* Read out once, whole; seen a sentence at a time, or whole while he waits. */}
                 <p aria-live={muted || (rtl && !heard.voiced) ? "polite" : "off"} className="sr-only">
-                  {line}
+                  {current.turns && !heard.way ? `${t(words[turn.who])}: ${line}` : line}
                 </p>
                 <p
                   aria-hidden="true"
@@ -502,6 +521,7 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
                 >
                   {quiet && !paused ? "" : paused || finished ? line : sentences[Math.min(heard.sentence, sentences.length - 1)]}
                 </p>
+                {building.note && !moving && <p className="mt-3 text-small font-medium text-accent">{t(building.note)}</p>}
                 {linked && (
                   <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small">
                     {building.links.map((link) => (

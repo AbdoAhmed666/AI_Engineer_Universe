@@ -14,7 +14,7 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { cityBuildings, getBuilding, tour, type BuildingId, type Place } from "./cityPlan";
 import { GuideFigure } from "./guideFigure";
 import { EXPOSURE } from "./kit";
-import type { Language } from "./script";
+import type { Language, Speaker } from "./script";
 import { interiors } from "./interiors";
 import { floorY, LIFT, type Interior, type Mark, type P2, type Tools } from "./rooms";
 import { createPaint, createSky, createStreet, FRONT, PAVEMENT, SITES, type Street } from "./street";
@@ -297,9 +297,10 @@ export class CityStage {
     this.paused = paused;
   }
 
-  /** Whether he is saying something. */
-  setTalking(talking: boolean): void {
-    this.guide.talking = talking;
+  /** Who is saying something, and which turn of a conversation it is. */
+  setTalking(who: Speaker | null, turn = 0): void {
+    this.guide.talking = who === "keeper";
+    for (const { interior } of this.built.values()) interior.talk?.(who, turn);
   }
 
   speak(language: Language): void {
@@ -500,6 +501,14 @@ export class CityStage {
         legs.push({ walk: [out, at(3), at(6.5)], eyes: [new THREE.Vector3(at(1.4)[0], 1.7, at(1.4)[1])], dark: "end", time: 4 });
         const near = this.mark(to).guide;
         legs.push({ walk: [[-3.4, near[1] + 1.4], near], eyes: [eye], into: next, dark: "start", time: 4.6 });
+      } else if (home === "ai-sales-assistant") {
+        // The way back is as long: along the causeway, dark, and up the street.
+        legs.push({
+          walk: [out, [1.2, LIFT.z - 2.9], [-1.6, LIFT.z - 2.6], [-4.4, LIFT.z - 1]],
+          eyes: [new THREE.Vector3(0.3, 1.7, LIFT.z + 0.7)], dark: "end", time: 4,
+        });
+        const near = this.mark(to).guide;
+        legs.push({ walk: [[-3.0, near[1] + 1.4], near], eyes: [eye], into: next, dark: "start", time: 4.6 });
       } else {
         const begin = this.carry(out, home, next);
         const seen = this.carry([0.7, LIFT.z + 0.9], home, next);
@@ -558,7 +567,8 @@ export class CityStage {
 
   /** Turns the guide toward the visitor, or part of the way to what he shows. */
   private face(rate: number, dt = 1): void {
-    const shows = tour[this.stop].building === this.here ? this.mark(this.stop).shows : null;
+    const mark = tour[this.stop].building === this.here ? this.mark(this.stop) : null;
+    const shows = mark?.shows ?? mark?.friend;
     const at = this.guide.root.position;
     const toEye = Math.atan2(this.eye.x - at.x, this.eye.z - at.z);
     let goal = toEye;
@@ -759,7 +769,10 @@ export class CityStage {
     const y = this.groundOf(this.stop);
     const shows = mark.shows && !this.moving ? new THREE.Vector3(mark.shows[0], mark.shows[1] + y, mark.shows[2]) : null;
     // He glances at what he shows, and mostly at the visitor.
-    const glance = shows && this.time % 7 < 2.2 ? shows : this.camera.position;
+    let glance = shows && this.time % 7 < 2.2 ? shows : this.camera.position;
+    // With a friend he looks at the friend, and now and then at the visitor.
+    const { friend } = mark;
+    if (friend && !this.moving && this.time % 6 < 4.4) glance = new THREE.Vector3(friend[0], friend[1] + y, friend[2]);
     root.updateMatrixWorld(true);
     this.guide.update(this.options.still ? 0.4 : dt, this.moving ? speed : 0, glance, shows);
 

@@ -7,7 +7,7 @@
 
 import { cn } from "@/lib/utils";
 import { cityBuildings, firstStopOn, floorButton, tour } from "./cityPlan";
-import type { Language } from "./script";
+import { turnsOf, type Language } from "./script";
 import { words } from "./words";
 
 export interface CityMapProps {
@@ -36,6 +36,7 @@ export function CityMap({ language, onVisit, full = false }: CityMapProps): Reac
             {t(building.place)}
             {building.open ? "" : `. ${t(words.later)}`}
           </p>
+          {building.note && <p className="mt-2 text-small font-medium text-accent">{t(building.note)}</p>}
           <p className="mt-2 text-small text-foreground/85">{t(building.about)}</p>
           {/* What he says before the first floor. */}
           {full &&
@@ -78,7 +79,12 @@ export function CityMap({ language, onVisit, full = false }: CityMapProps): Reac
                     .map((stop) => (
                       <div key={stop.id} className="mt-3 ps-8">
                         <p className="text-small text-foreground">{t(stop.title)}</p>
-                        <p className="mt-1 max-w-[65ch] text-small text-muted-foreground">{t(stop.say)}</p>
+                        {turnsOf(stop.id, stop).map((turn) => (
+                          <p key={turn.name} className="mt-1 max-w-[65ch] text-small text-muted-foreground">
+                            {stop.turns && <span className="font-medium text-foreground">{t(words[turn.who])}: </span>}
+                            {t(turn.say)}
+                          </p>
+                        ))}
                       </div>
                     ))}
               </li>

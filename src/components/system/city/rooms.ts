@@ -9,7 +9,7 @@
 
 import * as THREE from "three";
 import { boards, Boards, Kit, painted, printed } from "./kit";
-import type { LineId, Language } from "./script";
+import type { LineId, Language, Speaker } from "./script";
 import { FRONT, PAVEMENT, SHOP, type Paint } from "./street";
 
 export type P3 = readonly [number, number, number];
@@ -27,6 +27,8 @@ export interface Mark {
   readonly guide: P2;
   /** What he points at, or null when he talks to the visitor. */
   readonly shows: P3 | null;
+  /** Whom he talks with, when it is not the visitor. */
+  readonly friend?: P3;
   readonly eye: P3;
   /** What he came to show. He is always kept in the picture himself. */
   readonly frame: Frame;
@@ -48,6 +50,8 @@ export interface Tools {
 export interface Interior {
   readonly group: THREE.Group;
   speak(language: Language): void;
+  /** Tells who is speaking, where somebody else than the guide has lines. */
+  talk?(who: Speaker | null, turn: number): void;
   /** Shows only what can be seen from a given height. */
   reveal(height: number, outside: boolean): void;
   /** @param stop - Id of the stop he stands at, which wakes its exhibit up; empty while he walks. */

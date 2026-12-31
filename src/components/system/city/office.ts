@@ -16,6 +16,12 @@ export const officeMarks: Marks = {
   "office-door": atDoor,
   "office-desk": onRight([11.3, 1.4, -2.0], { frame: { from: [7.6, 0.1, -1.2], to: [12.4, 3.3, -1.2] } }),
   "office-certificates": onLeft([8.6, 1.9, -9.6], { frame: { from: [7.6, 0.4, -9.5], to: [12.7, 3.2, -9.5] } }),
+  // Good night: he turns his back to the wall and talks to the visitor.
+  goodnight: {
+    guide: [8.15, -5.9], shows: null, eye: [10.7, 1.75, -2.7],
+    frame: { from: [7.7, 0.5, -9.5], to: [11.0, 3.0, -9.5] },
+    tall: { guide: [8.1, -5.9], eye: [9.8, 1.75, -2.2], frame: { from: [7.6, 0.6, -9.5], to: [9.6, 2.9, -9.5] } },
+  },
 };
 
 const WAYS = [
@@ -173,7 +179,7 @@ export function createOffice(tools: Tools): Interior {
         });
       }
       if (rooms.levels[1].visible) {
-        const t = wake.frames.step(stop, dt, still);
+        const t = wake.frames.step(stop === "goodnight" ? "office-certificates" : stop, dt, still);
         lights.forEach((light, i) => {
           light.emissiveIntensity = 0.1 + between(t, i * 0.3, i * 0.3 + 0.2) * 2.4;
         });

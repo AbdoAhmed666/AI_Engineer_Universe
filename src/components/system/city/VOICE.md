@@ -5,9 +5,11 @@ Recordings are in `public/city/voice/`. One for each line of `src/components/sys
 - `en/<id>.mp3`, English
 - `ar/<id>.mp3`, Egyptian Arabic
 - `<id>-way.mp3` in either folder, for what he says on the way there
+- `chat-NN-<who>.mp3`, one for each turn of his talk with Am Sayed
 
 Put a file in and it is used; there is nothing to change in the code. A line
 with no recording is shown for as long as it takes to read.
 
-The English voice is synthetic: Kokoro-82M, speaker `bm_lewis`, Apache 2.0
+The English voices are synthetic: Kokoro-82M, speakers `bm_lewis` (the guide) and
+`bm_george` (Am Sayed), Apache 2.0
 (https://huggingface.co/hexgrad/Kokoro-82M).

@@ -21,6 +21,8 @@ export const arabic: Readonly<Record<string, string>> = {
   "Smart house": "بيت ذكي",
   "Front desk": "الاستقبال",
   "Lighthouse at the end of the street": "المنارة في آخر الشارع",
+  "Am Sayed's Storehouse": "مخزن عم سيد",
+  Storehouse: "مخزن",
   // What they are
   "Turns a 2008-era accounting program into answers, alerts and decisions on the owner's phone.":
     "بيحوّل برنامج حسابات من أيام 2008 لإجابات وتنبيهات وقرارات على موبايل صاحب المحل.",
@@ -32,6 +34,8 @@ export const arabic: Readonly<Record<string, string>> = {
     "تدريس وتدريب، وإدخال الـ AI في شغل الشركات اليومي.",
   "A wearable that reads hand gestures and turns them into smart-home control, built with a team of eight.":
     "جهاز بيتلبس، بيقرا حركة الإيد ويتحكم بيها في البيت، معمول مع فريق من 8.",
+  "A free place to learn the ideas of a database book, Designing Data-Intensive Applications, in Egyptian Arabic and English.":
+    "مكان ببلاش نتعلم فيه أفكار كتاب Designing Data-Intensive Applications، بالمصري وبالإنجليزي.",
   "Certificates, the CV and how to get in touch.": "الشهادات والسي في وطرق التواصل.",
   "Drafts replies to customers from the company's own files, with a person approving every one.":
     "بيكتب مسودات الردود على العملا من ملفات الشركة، وكل رد بيوافق عليه إنسان.",
@@ -55,6 +59,10 @@ export const arabic: Readonly<Record<string, string>> = {
   Model: "الموديل",
   Client: "الشاشة",
   Certificates: "الشهادات",
+  Shelves: "الرفوف",
+  Videos: "الفيديوهات",
+  Games: "الألعاب",
+  Exercises: "التمارين",
   Knowledge: "المعرفة",
   Drafting: "المسودات",
   Evaluation: "التقييم",
@@ -103,6 +111,12 @@ export const arabic: Readonly<Record<string, string>> = {
   "Home control": "التحكم في البيت",
   "React client": "واجهة React",
   "Live confidence": "درجة التأكد لايف",
+  "14 chapters": "14 شابتر",
+  "63 lessons": "63 درس",
+  "85 short episodes": "85 حلقة قصيرة",
+  "A game in every lesson": "لعبة في كل درس",
+  "3 team games": "3 ألعاب للفريق",
+  "Python, checked in the browser": "Python بيتصحّح في المتصفح",
   CV: "السي في",
   Contact: "التواصل",
   "Degree, 2025": "البكالوريوس، 2025",
@@ -119,6 +133,7 @@ export const arabic: Readonly<Record<string, string>> = {
   "Drafts first": "المسودة الأول",
   "Written approval": "موافقة مكتوبة",
   // Links
+  "Open the storehouse": "افتح المخزن",
   "Email": "الإيميل",
   "View on GitHub": "شوفه على GitHub",
   "Case study on GitHub": "الحكاية كلها على GitHub",
