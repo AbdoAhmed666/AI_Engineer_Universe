@@ -6,6 +6,7 @@ import Ask from "@/sections/Ask";
 import About from "@/sections/About";
 import Skills from "@/sections/Skills";
 import Contact from "@/sections/Contact";
+import { CityButton } from "@/components/system";
 
 /**
  * The work comes first. A visitor who leaves after one screen has seen who
@@ -23,6 +24,7 @@ export default function Home() {
       <About />
       <Skills />
       <Contact />
+      <CityButton />
     </div>
   );
 }

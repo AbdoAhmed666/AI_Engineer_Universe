@@ -20,6 +20,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { siteConfig, zIndex } from "@/lib/constants";
+import { openCity } from "@/components/system/city/openCity";
 import { ScrollProgress } from "./ScrollProgress";
 
 /**
@@ -41,11 +42,22 @@ export interface HeaderProps {
   className?: string;
 }
 
+/** The one link that opens something: the walk through the city. */
+const CITY = "#city";
+
+/** Opens the city, or without scripts goes to the button that does. */
+function enterCity(event: React.MouseEvent, href: string): void {
+  if (href !== CITY || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  openCity();
+}
+
 /**
  * Default navigation links used when no `links` prop is supplied.
  */
 const defaultLinks: NavLink[] = [
   { label: "Work", href: "#projects" },
+  { label: "City", href: CITY },
   { label: "Experience", href: "#experience" },
   { label: "System", href: "#system" },
   { label: "About", href: "#about" },
@@ -112,6 +124,7 @@ export function Header({
               <li key={link.href}>
                 <a
                   href={link.href}
+                  onClick={(event) => enterCity(event, link.href)}
                   className="text-small text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {link.label}
@@ -149,7 +162,10 @@ export function Header({
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    onClick={() => setIsOpen(false)}
+                    onClick={(event) => {
+                      setIsOpen(false);
+                      enterCity(event, link.href);
+                    }}
                     className="block py-3 text-body text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.label}

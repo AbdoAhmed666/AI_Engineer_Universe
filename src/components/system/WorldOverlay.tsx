@@ -26,7 +26,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import {
   useCallback,
@@ -38,6 +38,7 @@ import {
 } from "react";
 import type { ProjectId } from "@/lib/projects";
 import { cn, publicFile } from "@/lib/utils";
+import { openCity } from "./city/openCity";
 
 const HarbourScene = dynamic(() => import("./scene/HarbourScene"), {
   ssr: false,
@@ -140,6 +141,12 @@ export function WorldOverlay({
     },
     [close]
   );
+
+  /** Leaves the harbor for the street behind it. */
+  const walk = useCallback(() => {
+    openCity();
+    close();
+  }, [close]);
 
   /**
    * While the world is open: Escape closes it, the page behind cannot
@@ -323,6 +330,41 @@ export function WorldOverlay({
                 <X size={15} aria-hidden="true" />
               </button>
             </div>
+
+            {/*
+              The city is behind this harbor, and the guide says so. He stands
+              at the side on a wide screen and above the bar on a phone, and
+              steps out while a building is being visited.
+            */}
+            {ready && !lost && (
+              <button
+                type="button"
+                onClick={walk}
+                inert={visiting}
+                className={cn(
+                  "group absolute right-4 bottom-[4.75rem] left-4 flex items-center overflow-hidden rounded-xl border border-accent bg-background text-left transition duration-300 hover:bg-[color-mix(in_oklab,var(--accent)_18%,var(--background))]",
+                  "sm:top-1/2 sm:right-8 sm:bottom-auto sm:left-auto sm:w-44 sm:-translate-y-1/2 sm:flex-col sm:items-stretch",
+                  "[@media(min-width:40rem)_and_(max-height:36rem)]:w-60 [@media(min-width:40rem)_and_(max-height:36rem)]:flex-row [@media(min-width:40rem)_and_(max-height:36rem)]:items-center",
+                  visiting && "pointer-events-none opacity-0"
+                )}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={publicFile("/city/keeper.webp")}
+                  alt=""
+                  width={420}
+                  height={560}
+                  className="size-20 shrink-0 object-cover object-[50%_12%] sm:h-52 sm:w-full [@media(min-width:40rem)_and_(max-height:36rem)]:size-20"
+                />
+                <span className="flex flex-1 items-center justify-between gap-2 px-4 py-3">
+                  <span>
+                    <span className="block text-body font-medium text-foreground">Enter the city</span>
+                    <span className="mt-0.5 block text-small text-foreground/75">He’ll show you around</span>
+                  </span>
+                  <ArrowRight size={18} aria-hidden="true" className="shrink-0 text-accent transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </button>
+            )}
 
             <p
               role="status"

@@ -21,7 +21,6 @@ import dynamic from "next/dynamic";
 import {
   ArrowLeft,
   ArrowRight,
-  Footprints,
   Languages,
   Map as MapIcon,
   Pause,
@@ -40,10 +39,11 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { cn } from "@/lib/utils";
+import { cn, publicFile } from "@/lib/utils";
 import { CityMap } from "./CityMap";
 import { firstStopOn, floorButton, getBuilding, tour } from "./cityPlan";
 import { Narrator, sentencesOf } from "./narrator";
+import { OPEN_CITY } from "./openCity";
 import { recordingName, type Language, type Text } from "./script";
 import { words } from "./words";
 
@@ -129,6 +129,8 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
   const [caption, setCaption] = useState<HTMLElement | null>(null);
   const onwardRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  /** What was pressed to come in, which gets the focus back. */
+  const openerRef = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
@@ -160,6 +162,7 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
   }, []);
 
   const enter = useCallback(() => {
+    openerRef.current = document.activeElement as HTMLElement | null;
     setLanguage(firstLanguage());
     // Made in the press itself: a browser lets sound start only from one.
     if (!narratorRef.current) narratorRef.current = new Narrator();
@@ -167,6 +170,10 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
     setOpen(true);
   }, []);
   useEffect(() => () => narratorRef.current?.dispose(), []);
+  useEffect(() => {
+    window.addEventListener(OPEN_CITY, enter);
+    return () => window.removeEventListener(OPEN_CITY, enter);
+  }, [enter]);
 
   const go = useCallback((index: number) => {
     setMap(false);
@@ -274,7 +281,9 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
     return () => {
       document.body.style.overflow = overflow;
       for (const child of silenced) child.removeAttribute("inert");
-      trigger?.focus({ preventScroll: true });
+      // The harbor's own button is gone by now; the one on the page is not.
+      const opener = openerRef.current;
+      (opener?.isConnected && opener !== document.body ? opener : trigger)?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -344,15 +353,18 @@ export function CityTour({ className }: { className?: string }): React.ReactElem
     <>
       <button
         ref={triggerRef}
+        id="city"
         type="button"
         onClick={enter}
         className={cn(
-          "group flex w-full items-center gap-4 rounded-xl border border-line-strong px-5 py-4 text-left transition-colors hover:border-accent sm:px-6",
+          "group flex w-full scroll-mt-24 items-center gap-4 overflow-hidden rounded-xl border border-line-strong pr-5 text-left transition-colors hover:border-accent sm:gap-5 sm:pr-6",
           className
         )}
       >
-        <Footprints size={22} aria-hidden="true" className="shrink-0 text-accent" />
-        <span className="flex-1">
+        {/* A still of the street, so the button shows what it opens. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={publicFile("/city/street.webp")} alt="" width={740} height={390} className="h-28 w-28 shrink-0 object-cover object-[18%_50%] sm:w-52" />
+        <span className="flex-1 py-3">
           <span className="block text-h3 text-foreground">Enter the city</span>
           <span className="mt-1 block text-small text-muted-foreground">
             A guide walks you down the street and through each building

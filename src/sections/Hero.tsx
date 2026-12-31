@@ -98,13 +98,14 @@ export function Hero({ id = "home" }: HeroProps): React.ReactElement {
     <SectionContainer id={id} aria-label="Introduction" divider={false}>
       <div className="grid gap-x-12 gap-y-8 md:grid-cols-[3fr_7fr]">
         {/* ── Identity column ── */}
-        <div className="motion-lift md:pt-3" style={entrance(0)}>
+        <div className="motion-lift flex items-start gap-5 md:block md:pt-3" style={entrance(0)}>
           {/*
             The portrait leads the identity column so it is clear whose site
             this is before anything else is read. The file is already cropped
-            to this 4:5 frame, so it needs no scaling here.
+            to this 4:5 frame, so it needs no scaling here. On a phone it
+            stands beside the name, which keeps the actions on the first screen.
           */}
-          <div className="relative mb-5 aspect-[4/5] w-32 overflow-hidden rounded-lg border border-line">
+          <div className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-lg border border-line md:mb-5 md:w-32">
             <Image
               /*
                 Prefixed by hand: `basePath` does not reach the `src` of an
@@ -119,14 +120,16 @@ export function Hero({ id = "home" }: HeroProps): React.ReactElement {
               className="object-cover"
             />
           </div>
-          <p className="font-mono text-small text-foreground">
-            {siteConfig.author.name}
-          </p>
-          <p className="eyebrow mt-1">Alexandria, Egypt</p>
-          <p className="mt-5 max-w-[34ch] text-small text-muted-foreground">
-            Open to forward deployed and AI engineering roles, and to
-            freelance client work.
-          </p>
+          <div>
+            <p className="font-mono text-small text-foreground">
+              {siteConfig.author.name}
+            </p>
+            <p className="eyebrow mt-1">Alexandria, Egypt</p>
+            <p className="mt-3 max-w-[34ch] text-small text-muted-foreground md:mt-5">
+              Open to forward deployed and AI engineering roles, and to
+              freelance client work.
+            </p>
+          </div>
         </div>
 
         {/* ── Statement column ── */}
