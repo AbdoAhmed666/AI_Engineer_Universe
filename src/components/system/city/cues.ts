@@ -1,8 +1,9 @@
-/**
- * When each sentence of an English recording starts, in seconds. Measured when
- * the recordings were made; a recording with no entry is divided by length.
- */
-export const cues: Readonly<Record<string, readonly number[]>> = {
+import type { Language } from "./script";
+
+type Starts = Readonly<Record<string, readonly number[]>>;
+
+/** When each sentence of an English recording starts, in seconds. */
+const en: Starts = {
   "street": [0.0, 1.52, 2.74, 4.81, 8.19, 15.01, 16.11],
   "door": [0.0, 1.9, 9.05, 12.65, 16.37],
   "server": [0.0, 2.62, 7.92, 9.96],
@@ -70,3 +71,65 @@ export const cues: Readonly<Record<string, readonly number[]>> = {
   "tower-review": [0.0, 2.55, 5.11, 8.63],
   "goodnight": [0.0, 1.66, 3.19, 5.04, 9.51, 11.57],
 };
+
+/** The same for the Egyptian recordings. */
+const ar: Starts = {
+  "street": [0.0, 1.04, 4.72, 10.21, 18.08],
+  "door": [0.0, 2.97, 8.46, 13.79],
+  "server": [0.0, 4.12, 11.69, 14.06],
+  "sync": [0.0, 2.15, 7.89, 14.95],
+  "forecast-way": [0.0, 1.29],
+  "forecast": [0.0, 6.38, 11.17, 12.52, 14.64],
+  "benchmark": [0.0, 5.47, 9.55, 16.26, 20.48],
+  "alerts": [0.0, 4.94, 9.9, 12.61],
+  "traders": [0.0, 4.48, 11.12],
+  "search": [0.0, 6.21, 9.39],
+  "questions": [0.0, 2.4, 6.58, 11.47],
+  "reports": [0.0, 5.78, 7.56, 14.64, 15.56],
+  "tower-door-way": [0.0, 3.06],
+  "tower-door": [0.0, 1.4, 7.42, 14.02, 15.23, 16.22],
+  "tower-knowledge": [0.0, 4.96, 7.12, 8.86],
+  "tower-drafting": [0.0, 2.62, 8.06, 13.04],
+  "tower-evaluation": [0.0, 2.66, 9.83, 12.55, 13.91],
+  "tower-releases": [0.0, 1.03, 4.02, 7.5, 11.68, 16.58],
+  "tower-review": [0.0, 2.6, 5.64, 10.23],
+  "library-door-way": [0.0, 3.44],
+  "library-door": [0.0, 1.17, 6.08, 9.17],
+  "library-corpus": [0.0, 7.63, 10.42],
+  "library-processing": [0.0, 5.96, 8.18, 12.05, 18.49, 22.01],
+  "library-service": [0.0, 9.17, 10.54],
+  "library-application": [0.0, 4.23, 11.03],
+  "interview-door-way": [0.0, 2.97, 4.17],
+  "interview-door": [0.0, 1.14, 7.93, 8.97],
+  "interview-data": [0.0, 9.65, 11.46],
+  "interview-ai": [0.0, 3.69, 4.72, 6.17, 8.14],
+  "interview-service": [0.0, 7.51, 10.11],
+  "interview-interface": [0.0, 7.85, 11.22],
+  "academy-door-way": [0.0, 1.45, 4.46],
+  "academy-door": [0.0, 1.03, 5.89, 10.05],
+  "academy-adoption": [0.0, 3.53, 11.05, 13.63],
+  "academy-coaching": [0.0, 5.08, 12.4],
+  "academy-mentoring": [0.0, 8.69, 10.7],
+  "academy-earlier": [0.0, 1.92, 11.21, 15.53, 18.5],
+  "home-door-way": [0.0, 1.78, 3.75],
+  "home-door": [0.0, 4.95, 10.43],
+  "home-sensors": [0.0, 7.09, 10.0],
+  "home-data": [0.0, 4.79, 8.81, 11.49],
+  "home-model": [0.0, 3.92, 13.74, 16.66],
+  "home-service": [0.0, 5.86, 10.07],
+  "home-client": [0.0, 7.09],
+  "storehouse-door-way": [0.0, 2.86, 5.12],
+  "storehouse-door": [0.0, 1.74, 11.47, 14.22],
+  "storehouse-shelves": [0.0, 7.55, 11.77, 16.08],
+  "storehouse-videos": [0.0, 7.34, 11.31],
+  "storehouse-games": [0.0, 4.21, 13.62],
+  "storehouse-exercises": [0.0, 4.92, 10.97, 13.95],
+  "office-door-way": [0.0, 2.28],
+  "office-door": [0.0, 1.39, 6.04, 7.18],
+  "office-desk": [0.0, 3.89, 11.07, 13.19, 14.32],
+  "office-certificates": [0.0, 3.89, 9.07, 14.09, 16.89],
+  "goodnight": [0.0, 2.18, 3.78, 6.37, 11.02, 13.87],
+};
+
+/** Measured on the recordings; one with no entry is divided by length. */
+export const cues: Readonly<Record<Language, Starts>> = { en, ar };

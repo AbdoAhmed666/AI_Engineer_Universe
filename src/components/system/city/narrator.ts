@@ -102,7 +102,7 @@ export class Narrator {
       if (turn !== this.turn) return;
       this.sounding = true;
       this.length = this.audio.duration || this.length;
-      const known = speech.language === "en" ? cues[speech.name] : undefined;
+      const known = cues[speech.language][speech.name];
       this.starts = known ?? spread(speech.text, this.length);
       if (this.paused) this.audio.pause();
     } catch {
