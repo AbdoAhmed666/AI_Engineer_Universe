@@ -129,6 +129,17 @@ const ar: Starts = {
   "office-desk": [0.0, 3.89, 11.07, 13.19, 14.32],
   "office-certificates": [0.0, 3.89, 9.07, 14.09, 16.89],
   "goodnight": [0.0, 2.18, 3.78, 6.37, 11.02, 13.87],
+  "chat-01-keeper": [0.0, 2.91],
+  "chat-02-sayed": [0.0, 1.33],
+  "chat-03-keeper": [0.0, 1.58],
+  "chat-04-sayed": [0.0, 7.39],
+  "chat-05-keeper": [0.0],
+  "chat-06-sayed": [0.0, 1.94],
+  "chat-07-keeper": [0.0],
+  "chat-08-sayed": [0.0],
+  "chat-09-keeper": [0.0, 2.09],
+  "chat-10-sayed": [0.0, 1.97, 6.44],
+  "chat-11-keeper": [0.0],
 };
 
 /** Measured on the recordings; one with no entry is divided by length. */
