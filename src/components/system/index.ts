@@ -18,5 +18,6 @@ export type { SystemVisualizationProps } from "./SystemVisualization";
 export { AskBox } from "./AskBox";
 export type { AskBoxProps } from "./AskBox";
 
+export { CityTour } from "./city/CityTour";
 export { WorldOverlay } from "./WorldOverlay";
 export type { WorldOverlayProps } from "./WorldOverlay";

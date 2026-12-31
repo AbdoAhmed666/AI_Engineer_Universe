@@ -20,7 +20,7 @@
 
 import Image from "next/image";
 import { SectionContainer } from "@/components/common";
-import { WorldOverlay } from "@/components/system";
+import { CityTour, WorldOverlay } from "@/components/system";
 import { Button } from "@/components/ui";
 import { siteConfig } from "@/lib/constants";
 import { publicFile } from "@/lib/utils";
@@ -189,6 +189,7 @@ export function Hero({ id = "home" }: HeroProps): React.ReactElement {
           */}
           <div className="motion-lift mt-8 max-w-[40rem]" style={entrance(5)}>
             <WorldOverlay />
+            <CityTour className="mt-4" />
           </div>
 
           {socialLinks.length > 0 && (
