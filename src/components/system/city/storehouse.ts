@@ -160,7 +160,7 @@ export function createStorehouse(tools: Tools): Interior {
       c.font = `600 84px ${tools.font}`;
       c.fillText(say("Opens", "بيفتح"), w / 2, 168, w - 90);
       c.font = `700 270px ${tools.font}`;
-      c.fillText("10", w / 2, 440, w - 90);
+      c.fillText("3", w / 2, 440, w - 90);
       c.font = `600 96px ${tools.font}`;
       c.fillText(say("January", "يناير"), w / 2, rtl ? 580 : 590, w - 90);
     }, 0.95);

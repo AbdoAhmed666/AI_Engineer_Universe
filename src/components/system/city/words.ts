@@ -13,7 +13,7 @@ export const words = {
   guide: { en: "Guide", ar: "المرشد" },
   keeper: { en: "Lamp keeper", ar: "عم الفوانيس" },
   sayed: { en: "Am Sayed", ar: "عم سيد" },
-  opens: { en: "Opens January 10", ar: "بيفتح يوم 10 يناير" },
+  opens: { en: "Opens January 3", ar: "بيفتح يوم 3 يناير" },
   previous: { en: "Previous stop", ar: "الوقفة اللي قبلها" },
   next: { en: "Next stop", ar: "الوقفة اللي بعدها" },
   hurry: { en: "Skip the walk", ar: "عدّي المشوار" },

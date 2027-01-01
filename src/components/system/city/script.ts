@@ -93,8 +93,8 @@ const chat: readonly Turn[] = [
   {
     name: "chat-10-sayed", who: "sayed", before: true,
     say: {
-      en: "January 10. The lessons, the games and the first episode all start that day. Your guest came early, so you two can't be related.",
-      ar: "يوم 10 يناير. الدروس والألعاب وأول حلقة، كله بيبدأ يومها. والضيف جه بدري، يعني أكيد مش قريبك.",
+      en: "January 3. The lessons, the games and the first episode all start that day. Your guest came early, so you two can't be related.",
+      ar: "يوم 3 يناير. الدروس والألعاب وأول حلقة، كله بيبدأ يومها. والضيف جه بدري، يعني أكيد مش قريبك.",
     },
   },
   {

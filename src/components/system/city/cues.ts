@@ -56,7 +56,7 @@ const en: Starts = {
   "chat-07-keeper": [0.0],
   "chat-08-sayed": [0.0],
   "chat-09-keeper": [0.0, 1.51],
-  "chat-10-sayed": [0.0, 1.6, 6.14],
+  "chat-10-sayed": [0.0, 1.9, 6.44],
   "chat-11-keeper": [0.0],
   "office-door-way": [0.0, 1.78, 3.34],
   "office-door": [0.0, 1.73, 5.98, 7.23],
@@ -138,7 +138,7 @@ const ar: Starts = {
   "chat-07-keeper": [0.0],
   "chat-08-sayed": [0.0],
   "chat-09-keeper": [0.0, 2.09],
-  "chat-10-sayed": [0.0, 1.97, 6.44],
+  "chat-10-sayed": [0.0, 1.49, 5.96],
   "chat-11-keeper": [0.0],
 };
 

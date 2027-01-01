@@ -11,6 +11,9 @@ Put a file in and it is used; there is nothing to change in the code. A line
 with no recording is shown for as long as it takes to read. If its words change,
 measure where its sentences start again, in `cues.ts`.
 
+In Arabic, `chat-10-sayed.mp3` starts with a pause: the day it named has changed,
+so "January 3" is read there, not heard. It is not used once the storehouse opens.
+
 The English voices are synthetic: Kokoro-82M, speakers `bm_lewis` (the guide) and
 `bm_george` (Am Sayed), Apache 2.0
 (https://huggingface.co/hexgrad/Kokoro-82M).
