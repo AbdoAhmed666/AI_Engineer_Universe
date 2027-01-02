@@ -149,7 +149,24 @@ export const projectDetails: readonly ProjectDetail[] = [
     tech: ["LLMs", "AI Agents", "LLM Evaluation", "Automated testing", "Human review"],
     links: [],
     linkNote: "Private client system. I can talk through how it works in a call.",
-    media: [],
+    media: [
+      {
+        kind: "image",
+        src: "/work/sales-assistant-price-question.webp",
+        width: 1200,
+        height: 1314,
+        alt: "The assistant's page, in Arabic: a demo email asking for a price, and the drafted reply marked as needing review",
+        caption: "A customer asks for a price. The draft names no amount, and it is marked for review. Demo data, interface in Arabic.",
+      },
+      {
+        kind: "image",
+        src: "/work/sales-assistant-draft.webp",
+        width: 1200,
+        height: 900,
+        alt: "The drafted reply up close, in Arabic: the reason it was flagged, the text, and a note asking the manager to read it before it is sent",
+        caption: "The draft up close: why it was flagged, the reply, and a note for the reviewer. Demo data.",
+      },
+    ],
   },
   {
     id: "shop-assistant",
